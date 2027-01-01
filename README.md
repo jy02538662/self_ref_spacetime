@@ -6,6 +6,8 @@
 
 A collection of falsifiable numerical experiments for the **self-referential spacetime**: how a Hermitian coupling matrix D (D_ij = D_ji*) reads out distance, signature, topology, spatial dimension, and the quantum skeleton.
 
+> **Entry point**: the full map of the theory — all 93 Zenodo records and the six code repositories — is the [Quantum Tide Theory 3.0 Preprint Navigation Guide](https://doi.org/10.5281/zenodo.25871357) (DOI 10.5281/zenodo.25871357).
+
 > **Status**: research prototype / **frozen** (until ~2026-11). The numerics are reproducible computational evidence, **not** completed physics proofs; no claim of proving 3+1.  
 > **Contact**: Chao Wang (王超) · 1186306891@qq.com  
 > **Theory**: the vault notes 《断裂与自指：量子性的自指来源》 and the Quantum Tide Theory action guides.  
