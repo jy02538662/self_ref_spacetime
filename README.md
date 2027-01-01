@@ -4,32 +4,32 @@
 [![numpy](https://img.shields.io/badge/numpy-%3E%3D1.24-green.svg)](requirements.txt)
 [![scipy](https://img.shields.io/badge/scipy-%3E%3D1.10-green.svg)](requirements.txt)
 
-「自指时空」可证伪数值实验合集：厄米耦合矩阵 D（D_ij = D_ji*）如何读出距离、号差、拓扑、空间维数与量子骨架。
+A collection of falsifiable numerical experiments for the **self-referential spacetime**: how a Hermitian coupling matrix D (D_ij = D_ji*) reads out distance, signature, topology, spatial dimension, and the quantum skeleton.
 
-> **状态**：研究原型 / **封存期**（约至 2026-11）。数值是可复现计算证据，**不是**已完成物理证明；不声称证明 3+1。  
-> **联系**：王超 · 1186306891@qq.com  
-> **理论**：vault《量子潮水理论行动指南 v3》《断裂与自指：量子性的自指来源》  
-> **公式约定（GitHub 稳妥）**：正文与表格用 Unicode/ASCII；关键公式只用独立 `$$` 块。**禁止行内 `$...$`**（GitHub/部分预览会整段乱码）。
+> **Status**: research prototype / **frozen** (until ~2026-11). The numerics are reproducible computational evidence, **not** completed physics proofs; no claim of proving 3+1.  
+> **Contact**: Chao Wang (王超) · 1186306891@qq.com  
+> **Theory**: the vault notes 《断裂与自指：量子性的自指来源》 and the Quantum Tide Theory action guides.  
+> **Formula convention (GitHub-safe)**: prose and tables use Unicode/ASCII; key formulas use standalone `$$` blocks only. **Inline `$...$` is banned** (GitHub/some previews garble entire lines).
 
-**数据约定**：下文「归档数据」一律取自仓库内 `experiments/*_last_run.json`（复跑后会覆盖）。无 json 的条目标为「文档记录 / 需重跑」。
+**Data convention**: below, "archived data" is always taken from the in-repo `experiments/*_last_run.json` (re-running overwrites). Entries without json are marked "documentation record / needs re-run".
 
 ---
 
-## 理论背景（三分钟）
+## Theory background (three minutes)
 
-窄命题：给定厄米 D，能否用同一套数值门控读出几何距离、洛伦兹号差、拓扑荷与量子化骨架——不预设 3+1 坐标。
+The narrow proposition: given a Hermitian D, can one gate out, with a single set of numerical gates, geometric distance, Lorentz signature, topological charge, and the quantization skeleton — without presupposing 3+1 coordinates?
 
-最小作用量（环靶距离 L_ij；d_ij = 边长 1/|D_ij| 的最短路）：
+Minimal action (ring-target distance L_ij; d_ij = shortest path with edge length 1/|D_ij|):
 
 $$
 S = \mathrm{Tr}(D^{2}) + \lambda \sum_{i \lt j} (d_{ij} - L_{ij})^{2}
 $$
 
-后续探针：磁通、Tr(D⁴)、Dirac、Hopf / Jones / 纠缠熵。代码回答的是可证伪数值问题，不是「时空公式已推出」。
+Later probes: flux, Tr(D⁴), Dirac, Hopf / Jones / entanglement entropy. The code answers falsifiable numerical questions, not "the spacetime formula has been derived".
 
-## 五分钟入门
+## Five-minute start
 
-**1）冒烟**
+**1) Smoke test**
 
 ```bash
 cd self_ref_spacetime
@@ -38,237 +38,209 @@ python -m tests.test_distance
 python -m experiments.exp1_ring_neighbor
 ```
 
-期望：`exp1_last_run.json` 中 `summary.pass` 相关字段显示约 3/8 种子进环盆地。
+Expected: in `exp1_last_run.json`, the `summary.pass`-related fields show ~3/8 seeds falling into the ring basin.
 
-**2）核心负结果：号差 ≠ 虚相位**
+**2) The core negative result: signature ≠ imaginary phase**
 
 ```bash
 python -m experiments.exp2_phase_from_D4
 python -m experiments.exp3_directed_signature
 ```
 
-Exp2 fail（Tr(D⁴) 对相位盲）；Exp3 pass（号差需 Dirac / 有向结构）。
+Exp2 fails (Tr(D⁴) is phase-blind); Exp3 passes (the signature needs Dirac / directed structure).
 
-**3）对照论文时优先看**
+**3) When comparing with papers, read first**
 
-| 用途 | 入口 |
+| Purpose | Entry |
 |------|------|
-| 总判词 + 归档数字 | [门控板与数据总表](#gate-board) |
-| 逐实验细表 | [实验数据详表](#experimental-data) |
-| 论文式子 / 长推导 | vault 笔记或论文 PDF（本 README 不承担讲义） |
-
----
-
-## 目录
-
-1. [Highlights](#highlights)
-2. [门控板与数据总表](#gate-board)
-3. [已闭环与钉死](#closed)
-4. [实验数据详表](#experimental-data)（完整归档）
-5. [物理结论摘要](#physics-notes)
-6. [Quick start](#quick-start)
-7. [仓库目录](#repository-layout)
-8. [范围边界](#scope-boundary)
-
----
-
-## Highlights
-
-- 厄米 D + 最短路距离 + L-BFGS-B
-- Exp1：环近邻可涌现（多峰；归档 3/8）
-- Exp2–3：虚相位 ≠ 号差；号差来自有向 / Dirac
-- Exp4–5：拓扑荷 → 零模（绕数 / 陈数）
-- Exp6a：Hopf 荷数值可读（Q=1 好；归档 Q=2 未收敛到 4）
-- 谱维可读；复现几何**不**自发选三维
-- 正向：辫子词 → Jones；量子化 = JW 截断 / 有限 N Chebyshev
-- 弦网「自指 → SU(2)_k」路线**封存**（已知工具复现）
-- 付费桥 2 精确化：3D π 磁通磁平移生成 Cl(3)，不可约分解证明 SU(2) 在**动量空间**（非实空间局域）
-- 付费桥 2·层 2：q 变形 TL 在图基（loop 模型/非交叉配对）上成立——loop weight = 量子维度 2cos(π/(k+2))；自旋 1/2 张量积只给 δ=2（recoupling 逼 δ²=4）
+| Overall verdicts + archived numbers | [Gate board](#gate-board) |
+| Per-experiment detailed tables | [Experimental data](#experimental-data) |
+| Paper formulas / long derivations | vault notes or the paper PDFs (this README is not a lecture) |
 
 ---
 
 ## Gate board
 
-判词以脚本逻辑为准；**数字以 `*_last_run.json` 为准**。
+Verdicts follow the script logic; **numbers follow `*_last_run.json`**.
 
-| 门控 | 脚本 | 判词 | 归档关键数字 |
+| Gate | Script | Verdict | Key archived numbers |
 |------|------|------|----------------|
-| Exp1 环近邻 | `exp1_ring_neighbor` | **pass** | 3/8 环盆地；best S≈11.903，geo≈0.00313，hit=1.0 |
-| Exp2 Tr(D⁴) | `exp2_phase_from_D4` | **fail** | 5 图案 TrD4 全 = 36.0；free 不优于 real |
-| Exp3 Dirac 号差 | `exp3_directed_signature` | **pass** | 欧氏 n_neg=0；洛伦兹 n_pos=n_neg=48，不定 |
-| Exp4 JR | `exp4_jackiw_rebbi` | **pass** | 均匀 0 零模；畴壁 2 零模，E_min≈9e-18 |
-| Exp5 陈数 | `exp5_chern` | **pass** | Chern≈8 → 16 零模 |
-| Exp1 v2 磁通 | `exp1_v2_flux` | **pass（负倾向）** | μ=0→10：flux 9.35→1e-7；仍非实矩阵；π-frac≈0.3–0.44 |
-| Exp1 v3 曲率 | `exp1_v3_flux_compare` | **pass** | sin→Z₂；wilson→0；cos→quarter_frac=1 |
-| Exp1 v4 MCMC | `exp1_v4_mcmc` | **负结果** | β↑ flux↓；β=10 时 π-frac≈0.51；accept≈0.001（未充分热化） |
-| 迹反常 | `exp_trace_anomaly` | **边界/负** | 0 维矩阵：g≠0 有斜率，但非时空 RG 迹反常 |
-| 量子化自指 | `exp_quantization_selfref` | **pass** | [X,P]≠0；min break=ε²=0.25；坍缩 0.346→1.0 |
-| 空间·暖/干净 | `exp_space_3d`（clean/warm） | **pass** | n=27：hit_top6=1.0，geo≈9.8e-4 |
-| 空间·冷随机 | `exp_space_3d` | 局部极小 | mean hit≈0.73 |
-| 空间·退火 | `exp_space_3d_anneal` | 改善未干净 | mean hit≈0.82，best≈0.90 |
-| 空间·冷启动纯 TrD² | `exp_cold_start` | **负结果** | TrD2→~0；谱维塌缩 |
-| 纯迹作用量选维 | `exp_pure_spectral` | **负结果** | 度约束解塌缩；模长项偏好 dimer 非环；Tr(D⁴) 恒等式 err=0 |
-| 纯迹·锁4reg+曲率 | `exp_pure_spectral_4reg` | **正结果** | 冷启动自发 toroidal 3×3 + π 磁通 |
-| **结构选择门·自指锁模长** | `exp_structure_gate_proof` | **正结果（全局最优已证）** | 模长相等（无外部观察者推论）→ Tr(D⁴) 模长项 Nd(2d-1)r⁴ 退化为常数 448 → 只剩 4 环 holonomy 选 π 磁通；把 8 条不可缩回环也翻 π（24 环全 π）→ Tr(D⁴)=**256**；**严格全局最优**：Tr(D⁴)≥ Nd²=256（Cauchy–Schwarz），4×4 torus 全 frustrate 取等（本征值全 ±2、D²=4I）→ 无需穷举。取等图唯一性（分类 W(16,4)）开放 |
-| 纯迹·全局最优 | `exp_pure_spectral_anneal` | **正结果** | 暖启动 5/5 回 toroidal；basinhopping 命中；toroidal S=−71.1 全局最优 |
-| 纯迹·谱维 vs N | `exp_pure_spectral_dim16` | **修正** | 谱维用拉普拉斯（非 D²）；随 N 向 2 逼近 |
-| π 磁通零模 | `exp_pi_flux_dirac` | **正结果** | 4 个孤立 Dirac 点：零模 4/0 交替（N≡0 mod 4→4，N≡2 mod 4→0）；无磁通 Fermi 面 2N−2 |
-| π 磁通质量 | `exp_pi_flux_mass` | **正结果** | 交错质量 m → 能隙 = m 精确 |
-| π 磁通拓扑 | `exp_pi_flux_chern3/4`（+`edge`） | **负结果** | 陈数恒 0（dₓ=2cos² kₓ≥0）；边界态 0；t2 分数陈数 0.36–0.70（半金属） |
-| 纠缠·面积律 | `exp_toroidal_area_law` | **正结果** | toroidal+π磁通走面积律 S~l^1.15；随机图体积律 |
-| 链接 2D/3D | `exp_linking_2d_3d` | **正结果** | Gauss 链接数 2D=0、3D(Hopf)=±1（缠绕只能 3D） |
-| 自指 π 磁通 | `exp_pure_spectral_selfref` | **正结果** | 纯迹墨西哥帽（无曲率项）自然产生 π 磁通 0.5——自指（割裂）产生曲率，非设计 |
-| Tr(D⁶)/Tr(D⁸) | `exp_pure_spectral_selfref2` | **负结果** | 更长闭合弦也不选维（谱维 0.2–0.3） |
-| SU(2) 版纯迹 | `exp_pure_spectral_su2` | **负结果** | 每条边=2×2 厄米矩阵（断裂最小单元），偏向完全图，不选维 |
-| 谱 k2 简并（Exp7） | `exp7_k2_degeneracy` | **负（随机相位）/正（π磁通偶尺寸）** | 随机相位→无 k2（GUE 全单态）；π 磁通 N=16/36/64 自对偶（T²=−1，J 验证~0）、N=9/25/49 否；纯环面/随机相位从不自对偶 |
-| 谱 k2 交错质量 | `exp7_k2_staggered_mass` | **正结果** | Semenoff 质量保 T²=−1（全程自对偶，Kramers 内禀）；N=36 无零模仍自对偶；E=±√(m²+E₀²) 精确验证；但 ±2 的 4 重简并抬不掉（需破 C₄） |
-| 谱 k2 破 C₄ | `exp7_k2_break_c4` | **正结果（纯 k2 需两者）** | 各向异性 t_y=1+ε：±2(4) 劈成 ±2t_x(2)+±2t_y(2)，公式 E=±√((2t_y cos kx)²+(2t_x cos ky)²) 精确验证；但 0(4) Dirac 点不劈 → **纯 k=2 = 破 C₄ + 交错质量 两者** |
-| 谱 k2 自发 vs 手放 | `exp7_k2_spontaneous` | **正结果（手放=诊断）** | 墨西哥帽在对称点曲率>0（各向异性+260、质量+92）→ 破 C₄/加质量都是**手放**；但 π 磁通奖励∝t_x²t_y² 锁死各向同性 → **T²=−1 自发、清理靠手放（诊断性）** |
-| 谱 k2 完整 SU(2) 代数 | `exp7_k2_su2_algebra` | **正结果（自动定理）** | Kramers ⟹ spin-1/2 SU(2) 代数（J_i=V⨁σ_i/2V†，四验证~1e-15，J²=3/4，J_z=±1/2）；形式/涌现（pseudospin、稠密）非物理/输入；命门收窄为唯一性 |
-| 唯一性（方向 1） | `exp7_k2_uniqueness` | **正结果（靠推定理）** | 号差（γ⁰）与 SU(2)（J₀）是同一对象 [[0,1],[-1,0]] 的两面，是「有向区分」（J²=−I）唯一最小实现（a=±1）；收窄到「有向⟹反对称」 |
-| S²→Hopf→三维 | `exp7_k2_hopf` | **正结果（标准拓扑接上）** | SU(2)≅S³（四元数）→ 断裂→S²（Hopf map）→ Hopf 荷（π₃(S²)=ℤ）→ 只在 3D；三维内建于 SU(2)≅S³ |
-| Clifford 代数/自旋联络 | `exp7_k2_clifford` | **正结果（定位缺口1）** | 有向区分+SU(2)≅S³ → 4×4 Dirac，Clifford 号差 −+++ 误差 0；2×2 装不下 Cl(3,1) → 绳子=「2×2→4×4」（自旋几何桥） |
-| 自旋联络 2×2→4×4 自发 | `exp7_k2_chiral` | **正结果（缺口1 已打通）** | π 磁通 D 自发携带手征 Γ（bipartite，谱 ±E 误差 ~1e-15）+ Kramers T²=−1 → AZ 组合 = DIII 类 = 4×4 Dirac；零模四重 = 2 手征 × 2 Kramers；Dirac 型 J（ΓJ=−JΓ）构造验证 ~1e-15。下一道门 = 焊成规范协变 ω_μ |
-| 代数 A·一阶条件 | `exp_algebra_A_firstorder` / `_bimodule` / `_edgespace` | **正结果（三定理 + 全扫描）** | ① 模长相等 = 无偏好方向（S_N 传递 ⟹ 常数）；② 一阶条件 ⟹ 连通图上对角交换 A 平凡（[[D,a],b]ᵢⱼ=Dᵢⱼ(aⱼ-aᵢ)(bⱼ-bᵢ)）；③ M_N ⟹ D=0（万物统一→单代数过强）。数值全谱：A=ℂ^16 违例 34、A=M_16 违例 322、A=ℂ 平凡 0；双模 J=K 退化成单边、J=T(Kramers) 与点代数不兼容；路径代数嵌顶点→D=0；边空间 ∂+∂* 四候选全灭 ⟹ **标准一阶条件对离散关系无解，唯一出路 = 标准模型有限部分（A=ℂ⊕ℍ⊕ M₃ + 电荷共轭 J）** |
-| 自旋联络·方向1 | `exp_spin_connection_lattice` / `_localJ` / `exp_pi_flux_3D` | **正结果（规范律验证 + 区分 + 框架攻坚 + S²序参量 + 3D）** | 框架联络 Uᵢⱼ=gᵢgⱼ⁻¹：格点规范律 err 6.7e-16、连续极限 ω→ gω g⁻¹+gdg⁻¹ err 4e-10。**关键区分**：D 边相位是 U(1) π 磁通（16 plaquette holonomy=−1，Chern=8）、**不是** SU(2) 自旋联络。**框架攻坚**：最小 Kramers 对象 = plaquette（面）；局部 J_p（从局部 D_p 算）存在但 gauge，物理=均匀 π 磁通（Z₂）。**S² 序参量**：winding=0（Z₂=SU(2)中心→单点），非平凡 S² 是 3D 对象（Hopf 荷）。**3D π 磁通**（4×4×4）：Kramers + 三对反对易磁平移（3D 上下）。**总结论：代数 A/方向 1/框架/S² 四条线撞同一堵墙 = 全局 SU(2) 局部化 = 第三层（2D→3D，Hopf）** |
-| 付费桥2·不可约分解 | `exp_pi_flux_3D_irreps` | **正结果（严格证明 SU(2) 在动量空间）** | 磁平移 Tₓ,T_y,T_z 生成 Cl(3)：三对反对易、Tᵢ² 对易（本征值 ±1）、χ=TₓT_yT_z 中心。不可约分解 = 32 个 2 维泡利块，全由动量标签 (sₓ,s_y,s_z,χ) 组织；位置判据（PR=32、var(x)=1.25=均匀）证明**全是平面波（动量空间），非实空间局域**。→ 付费桥 2 = 动量空间 SU(2) → 实空间 S² 场 = Wannier 局域化（拓扑障碍 = Hopf 荷来源，未证） |
-| 付费桥2·生成元局域化 | `exp_pi_flux_3D_localize` | **正结果（SU(2) 生成元 = 磁平移 = 非局域自旋）** | 全局 SU(2) 生成元（32 块泡利）变换到位置基 = 磁平移 Tₓ,T_y,T_z **本身**（恒等式；PR=1、对角线 fraction=0 = 无固定点置换）。→ π 磁通 SU(2) = **动量 SU(2)**（平移生成元），非局域自旋；付费桥 2 = 动量 SU(2) → 自旋 SU(2) = 自旋联络 ω_μ |
-| 付费桥2·第一堵墙 | `exp_pi_flux_3D_first_wall` | **正结果（SU(2) 生成元 = link 算子，非 site）** | PₓTᵢPₓ=0 精确（单点投影 = 0），Tᵢ 对角权重 = 0、非零 = N 条边 → 磁平移是 **link 算子**（边），非 site 算子（点）。付费桥 2 = link SU(2) → site SU(2) = Wannier 局域化（拓扑障碍 = Hopf 荷） |
-| 付费桥2·曲率/ω_μ | `exp_pi_flux_3D_curvature` | **正结果（ω_μ 已内建在磁平移里）** | 曲率 F_μν=[T_μ,T_ν]=2T_μ T_ν（反对易，无迹、SU(2)-like），F²=-4s_μ s_ν I。→ T_μ = 平移 + U(1) 磁通 + SU(2) 自旋的**统一**；ω_μ **已内建**，付费桥 2 = **分离**（SU(2) 从 U(1) 拆出并局域化），非「从无到有构造」 |
-| 付费桥2·分离不可分 | `exp_pi_flux_3D_separation` | **正结果（SU(2) 是 U(1) 的涌现，不可分）** | 带磁通 {T_x,T_y}=0（反对易→SU(2)），无磁通 {T_x,T_y}=16（对易→无 SU(2)）。→ SU(2) 是 U(1) 相位的涌现，去掉相位就没有 SU(2)；**纯 SU(2) 的 ω_μ 在 π 磁通里不存在**，非平凡 ω_μ 需换非平凡拓扑体系 |
-| 付费桥2·量子化绕开分离 | `exp_pi_flux_3D_quantum_separation` | **正结果（分离墙是经典墙，量子化绕开）** | 经典 SU(2)（磁平移反对易）依赖磁通（去磁通 $\{T_x,T_y\}$ 0→16）；量子 SU(2)_k（有限 N→δ=2cos(π/(N+1)) Chebyshev 截断）独立于磁通（N=3..8 全验证）。→ 分离不可分是**经典**墙，量子化绕开 |
-| 付费桥2·非平凡Hopf荷来源 | `exp_pi_flux_3D_quantum_hopf` | **正结果（来源 = 完整 SU(2)_k，非 Z₂）** | 经典 Z₂（±I）Hopf 映射 → 单点（S² 平凡）；完整 SU(2)（非中心）→ 覆盖 S²（北极→南极，非平凡）。→ 非平凡 Hopf 荷来源 = 量子化的**完整** SU(2)_k |
-| 付费桥2·局域化由量子化 | `exp_pi_flux_3D_quantum_localize` | **正结果（量子化把全局平移变局域配对）** | 经典 SU(2)（磁平移）= 全局平移（P_xT_xP_x=0）；量子 SU(2)_k（Temperley-Lieb e_i）= 相邻点配对（site 局域）。→ 局域化由量子化完成 |
-| 付费桥2·弦↔格点 | `exp_tl_string_site` | **正结果（经典弦=自旋1/2线成立 + q变形分叉）** | 经典 δ=2：$e_i$=相邻自旋 singlet 投影，弦=自旋 1/2 线、端点=Bloch 球面 S²（braid 成立、局域 $[e_1,M_{q3}]=0$）。q 变形：recoupling 系数 1/4 逼 braid 要求 δ²=4 → **自旋 1/2 张量积只给 δ=2**，q 变形（δ=量子维度≠2）需「图基」（loop 模型） |
-| 付费桥2·层2 loop 模型 | `exp_loop_model` | **正结果（q 变形 TL 在图基上成立）** | 图基（非交叉配对）维度=Catalan C₄=14（≠自旋1/2 的 2⁴=16）；TL 三关系（e²=δe、eee=e、远距）k=1..10 全 True；Markov 迹 tr(1)=1、tr(e₁)=1/δ；JW 截断 D_{k+1}=0；loop weight=量子维度 2cos(π/(k+2))、环=S¹ 纤维。⚠️ 代码 bug：`exp_jones` 等用 A=q^{1/4} 应改 q^{1/2} |
-| 付费桥2·格点嵌入 | `exp_loop_lattice` | **正结果（6-vertex loop weight = 量子维度）** | 6-vertex 权重 a=sin(γ-u),b=sin(u),c=sinγ 给 loop weight n=(a²+b²-c²)/(ab)=-2cosγ=-(q+q⁻¹)（k=1..10 精确）；q 变形不在 singlet 向量（q-singlet recoupling 仍 c=1/4→δ=2）、在 6-vertex 权重里。抽象弦图 = 格点 6-vertex loop 世界线 |
-| 付费桥2·层3 判据1 | `exp_s2_probe` | **负结果（坐实 U(1)，不是 S²）** | XXZ 链对称性：q 变形点 Δ=cos(π/(k+2))<1 时 [H,S²]≠0（SO(3) 破坏，只剩 U(1)，k=2..10 精确）；S² 场只在 Δ=1（各向同性 δ=2）。→ q 变形连续极限给 U(1) 不给 S²，付费桥 2 的 S² 场需额外构造（WZW 边界 / 代数版 S²_q）|
-| 付费桥2·层3 路2侦察 | `exp_s2q_probe` | **正结果（S²_q = 截断量子球面）** | 量子维度 d_j=[2j+1]_q=sin((2j+1)γ)/sinγ，j=0..k/2 截断（d_{k/2}=1、d_{k/2+1/2}=0，k=2..10 精确）；k→∞ 恢复 2j+1（经典维度），坐标块 d_1=[3]_q→3（S² 三坐标）。融合范畴层面，不需「边界」概念 |
-| 付费桥2·层3 q-6j | `exp_s2q_cg` | **发现（标准内积正交性被 q 变形破坏）** | V_{1/2}⊗V_{1/2}=V_0⊕V_1：q-singlet 正确湮灭 Δ(E),Δ(F)；但 ⟨s_q\|1,0⟩_std=(1-q⁻²)/2≠0（k=2..10 精确），因 Δ(F) 非厄米。fusion 正交分解需不变内积/JW 幂等元，非标准正交投影；q→1 恢复 |
-| 付费桥2·层3 q极限 | `exp_qclassical_limit` | **正结果（线1：SO_q(3)→SO(3) 严格）** | V_1 q 变形表示精确满足 U_q(su2) 关系（~1e-16）；q→1 收敛到经典 j=1（E→J_+、F→J_-、K→2J_z，k=500 误差 1e-5 单调收敛）；so(3) [Jx,Jy]=iJz（2e-16）。线 2（量子 Hopf 荷→经典）开放 |
-| 离散→连续·iℏ试金石 | `exp_wielandt_wintner` | **坐实（真桥=观察者内化）** | Tr[X,P]=0 对所有有限 N（Wielandt-Wintner）；[X,P] 非对角≈i/2、对角=0 → 有限维给不了 iℏI。粗粒化/大 N 展开是「取极限」伪装，真桥=观察者代数 Type III→II（字典七号） |
-| 桥A·时间纳入 | `exp_time_action` | **正结果（时间纳入闭环）** | 号差（D²=-D_t²+D_x²，J 通过 γ⁰²=-1 进 S[D]）与演化（H=γ⁰γ¹p 厄米）从同一 D 自洽；[J,K]=2γ⁰γ¹p≠0 是 **feature 且是时间纳入本身**（反对易⟹交叉项抵消⟹干净号差；对易⟹号差被 2γ⁰γ¹D_tD_x 污染）。剩曲率项+费米子项 |
-| 离散crossed product试探 | `exp_crossed_product` | **负结果（离散给不出 Type II）** | 「观察=加时钟」离散版（J 耦合 Z₄）给 crossed product A⋊Z₄ = 16 维 Type I（有限维），给不出 Type II；Type II 需连续时钟 ℝ=无限维=「离散→连续」坎。Type III→II 无离散捷径 |
-| 全息翻转试探 | `exp_holographic_probe` | **负结果（翻转不绕过坎）** | 「有限维=边界投影」翻转不绕过「离散→连续」：全息解码（HaPPY）重建体是有限维 Type I（M_{2^k}，4/16/64/256/65536）；连续体 Type II 需 k→∞ 连续极限。翻转价值=方向性（decode 有工具），非存在性（坎还在） |
-| 共振试探（邓煜思路） | `exp_spectrum_resonance` | **部分（共振→能带聚集，但未到 Type II）** | π 磁通谱在共振（Kramers 简并 231 对 + Dirac 色散）下聚集成能带/van Hove（std 0.170 vs 均匀 0.010），不是均匀离散；但能带仍是有限谱，Type II 仍需 N→∞ |
-| 卡点精确化（能带vs代数） | `exp_band_vs_spectrum` | **精确化（连续拆两层）** | 能带 E(k) 是 k 的解析函数（连续区间 [-2√2,2√2]，有限 N 就存在，可恢复）；但谱是 256 个离散本征值（有限维，即使 N→∞ 也是可数并集）。共振恢复「能带连续」，不恢复「代数无限维」（Type II）——真坎 = 「能带连续→代数无限维」 |
-| 自指试探 | `exp_self_reference` | **负结果（自指给不出 Type II）** | 离散模流 σ_n=ρ^n x ρ^{-n} 张成 ≤N²=16 维（Type I）；无限递归归纳极限 = AF 代数，弱闭包 = 超有限 II₁ 因子 = N→∞。自指概念对（无限=递归非规模），但数学 = N→∞ 归纳极限，非绕过 |
-| 万物本静试探 | `exp_rest` | **负结果（静产生动给不出 Type II）** | 有限维态 ρ 的模流 σ_t=ρ^{it}xρ^{-it} 是内自同构，轨道=单位圆（连续）但代数（不动点 N 维 + 生成 ≤N²）Type I。动连续≠代数无限维；Type II 需外自同构（Type III 模流）= 无限维态 |
-| 自反映射试探 | `exp_reflexive_map` | **负结果（φ=J共轭是对合，给不出 Type II）** | 「观察=有向区分」代数化为 φ(x)=JxJ⁻¹（J²=-I）→ 对合 φ²=id，不动点=J中心化子 N²/2 维，生成 M_N。有向区分=有限阶对合，给不出无限递归 |
-| 自反性数学·正面构造 | `exp_self_referential_algebra` | **正结果（自反性=超有限 Type II₁ 因子 R）** | 观察无限递归 D_n=M_{N^{2^n}} 的归纳极限=超有限因子 R：无限维（N^{2^n}→∞）+ 有限迹 τ(1)=1（连续迹）+ 无最小投影。自反性非空白=超有限因子 R，Type II₁ 结构明确 |
-| 观察=条件期望（静翻转） | `exp_observer_projection` | **正结果（方向翻转：观察=切割）** | 观察=条件期望 E:R→D（保迹投影），E²=E、τ(E(x))=τ(x)。观察是「无限维→有限维」投影（可做），非「有限维→无限维」（到不了）。R 本体（静）、D 现象（动），万物本静落地 |
-| 逼三维·Jones 判别器 | `exp_force3d_jones_toy` | **正结果（绕远但可用）** | Jones 区分 2D 平凡（σ⁰→d）vs 3D Hopf（σ²→−A⁴−A⁻⁴）；TL₂ Markov 迹递推，err ~1e-15 |
-| 逼三维·作用量项 | `exp_force3d_jones_action` | **正结果（绕远但可用）** | S_link=−ν\|V(σ^k)−V(σ⁰)\|：σ⁰（2D）奖励 0、σ²（3D）奖励 −1.85 |
-| 逼三维·读 k | `exp_force3d_read_k` | **正结果（绕远但可用）** | 环结构→交叉→Gauss 链接（2D=0/3D=−1）→k→S_link |
-| **逼三维·收口（上下）** | `exp_force3d_updown` | **✅ 最终结论** | **上下 = π 磁通反对易 T_xT_y=−T_yT_x**（|anti|≈0、|comm|=2、holonomy=−1），在 D 自己结构里、不预设；反对易=非阿贝尔=SU(2)=内部三维（SU(2)≅S³）→ **逼三维闭环** |
-| 尺度·边缘间隔 | `exp_scale_chebyshev` | **正结果** | Chebyshev 零点边缘间隔 = 3π²/N² ~ N⁻²（尺度生成）；中间 2π/N |
-| 圈气体配分 | `exp_partition_unitroot` | **负结果** | 圈气体 Z(A)=Σd(A)^c 在单位根处无峰值，偏向经典极限（阶段 2a 收口证据） |
-| 相位干涉 | `exp_phase_interference` | **负结果** | plaquette 相位积分 e^{iS} 可分离 → Φ 均匀（阶段 2a 收口证据） |
-| Exp6a Hopf | `exp6a_hopf_charge` | **部分** | Q_H=(0, 0.99983, 3.604)；Q2 未过关 → pass=false |
-| 谱流 | `exp_spectral_flow` | **未达预期** | flow=0（期望 1）；crossings=4；E0≈7e-16 |
-| η framing | `exp_eta_framing` | 文档记录 | 无 json；见详表 |
-| 谱维对比 | `exp_spectral_dim_compare` | 文档记录 | 无 json；见详表 |
-| 维度对比 | `exp_space_dim_compare` | **负结果** | 无 json；文档：暖全 hit=1，冷偏向低维 |
-| 弦网 sanity | `exp_string_net_condensation` | **封存** | TEE k=1..5 ≈ 0.693…2.923 |
-| Born | `exp_born_deviation` | **pass** | SO(3) 偏≈6e-16；偏好方向偏≈0.50 |
-| 纠缠面积律 | `exp_entanglement_area_law` | **pass** | S_loc~0.15 ln L；S_rand~0.38 L |
-| 面积律+维 | `exp_entanglement_area_law_dim` | **pass** | 斜率 1.25 / 2.25 |
-| 面积=局域 | `exp_area_law_locality` | **pass** | 链面积 vs 随机体积 |
-| 裸重连 | `exp_bare_reconnection` | **负结果** | N=30，1e5 步无自组织 |
-| 相位联络 | `exp_phase_connection` | **pass（负倾向）** | S_top → −4；平坦 |
+| Exp1 ring neighbor | `exp1_ring_neighbor` | **pass** | 3/8 ring basins; best S≈11.903, geo≈0.00313, hit=1.0 |
+| Exp2 Tr(D⁴) | `exp2_phase_from_D4` | **fail** | all 5 patterns TrD4 = 36.0; free not better than real |
+| Exp3 Dirac signature | `exp3_directed_signature` | **pass** | Euclidean n_neg=0; Lorentzian n_pos=n_neg=48, indefinite |
+| Exp4 JR | `exp4_jackiw_rebbi` | **pass** | uniform: 0 zero modes; domain wall: 2 zero modes, E_min≈9e-18 |
+| Exp5 Chern | `exp5_chern` | **pass** | Chern≈8 → 16 zero modes |
+| Exp1 v2 flux | `exp1_v2_flux` | **pass (negative leaning)** | μ=0→10: flux 9.35→1e-7; still not a real matrix; π-frac≈0.3–0.44 |
+| Exp1 v3 curvature | `exp1_v3_flux_compare` | **pass** | sin→Z₂; wilson→0; cos→quarter_frac=1 |
+| Exp1 v4 MCMC | `exp1_v4_mcmc` | **negative** | β↑ flux↓; at β=10 π-frac≈0.51; accept≈0.001 (insufficient thermalization) |
+| Trace anomaly | `exp_trace_anomaly` | **boundary/negative** | 0-dim matrices: g≠0 has a slope, but it is not the spacetime RG trace anomaly |
+| Quantization self-ref | `exp_quantization_selfref` | **pass** | [X,P]≠0; min break=ε²=0.25; collapse 0.346→1.0 |
+| Space·warm/clean | `exp_space_3d` (clean/warm) | **pass** | n=27: hit_top6=1.0, geo≈9.8e-4 |
+| Space·cold random | `exp_space_3d` | local minima | mean hit≈0.73 |
+| Space·anneal | `exp_space_3d_anneal` | improved, not clean | mean hit≈0.82, best≈0.90 |
+| Space·cold-start pure TrD² | `exp_cold_start` | **negative** | TrD2→~0; spectral dimension collapses |
+| Pure-trace selects dimension | `exp_pure_spectral` | **negative** | degree-constrained solutions collapse; modulus term prefers dimers over rings; Tr(D⁴) identity err=0 |
+| Pure-trace·lock 4-reg+curvature | `exp_pure_spectral_4reg` | **positive** | cold start spontaneously gives the toroidal 3×3 + π flux |
+| **Structure-selection gate · self-referential modulus locking** | `exp_structure_gate_proof` | **positive (global optimum proved)** | equal moduli (a corollary of no-external-observer) → the Tr(D⁴) modulus term Nd(2d-1)r⁴ degenerates to the constant 448 → only the 4-cycle holonomy selects π flux; flipping the 8 non-retractable loops too (24 loops all π) → Tr(D⁴)=**256**; **rigorous global optimum**: Tr(D⁴)≥Nd²=256 (Cauchy–Schwarz), attained by the fully frustrated 4×4 torus (all eigenvalues ±2, D²=4I) → no exhaustive search needed. Uniqueness of the attaining graph (classification of W(16,4)) open |
+| Pure-trace·global optimum | `exp_pure_spectral_anneal` | **positive** | warm start 5/5 to toroidal; basinhopping hits; toroidal S=−71.1 global optimum |
+| Pure-trace·spectral dim vs N | `exp_pure_spectral_dim16` | **corrected** | spectral dimension uses the Laplacian (not D²); approaches 2 as N grows |
+| π-flux zero modes | `exp_pi_flux_dirac` | **positive** | 4 isolated Dirac points: zero modes 4/0 alternating (N≡0 mod 4→4, N≡2 mod 4→0); without flux the Fermi surface is 2N−2 |
+| π-flux mass | `exp_pi_flux_mass` | **positive** | staggered mass m → gap = m exactly |
+| π-flux topology | `exp_pi_flux_chern3/4` (+`edge`) | **negative** | Chern number identically 0 (dₓ=2cos²kₓ≥0); 0 edge states; t2 fractional Chern 0.36–0.70 (semimetal) |
+| Entanglement·area law | `exp_toroidal_area_law` | **positive** | toroidal+π-flux obeys the area law S~l^1.15; random graphs the volume law |
+| Linking 2D/3D | `exp_linking_2d_3d` | **positive** | Gauss linking number 2D=0, 3D (Hopf)=±1 (linking lives only in 3D) |
+| Self-ref π flux | `exp_pure_spectral_selfref` | **positive** | the pure-trace Mexican hat (no curvature term) naturally produces π flux 0.5 — self-reference (the fracture) generates curvature, not by design |
+| Tr(D⁶)/Tr(D⁸) | `exp_pure_spectral_selfref2` | **negative** | longer closed strings also do not select dimension (spectral dim 0.2–0.3) |
+| SU(2) pure trace | `exp_pure_spectral_su2` | **negative** | each edge = 2×2 Hermitian matrix (the minimal breaking unit) prefers the complete graph, no dimension selection |
+| Spectral k2 degeneracy (Exp7) | `exp7_k2_degeneracy` | **neg (random phase) / pos (π-flux even size)** | random phase→no k2 (GUE all singlets); π-flux N=16/36/64 self-dual (T²=−1, J-verification ~0), N=9/25/49 not; pure torus/random phase never self-dual |
+| Spectral k2 staggered mass | `exp7_k2_staggered_mass` | **positive** | Semenoff mass preserves T²=−1 (self-dual throughout, Kramers intrinsic); N=36 with no zero modes still self-dual; E=±√(m²+E₀²) verified exactly; but the 4-fold degeneracy of ±2 cannot be lifted (needs C₄ breaking) |
+| Spectral k2 break C₄ | `exp7_k2_break_c4` | **positive (pure k=2 needs both)** | anisotropy t_y=1+ε: ±2(4) splits into ±2t_x(2)+±2t_y(2), formula E=±√((2t_y cos kx)²+(2t_x cos ky)²) verified exactly; but the 0(4) Dirac point does not split → **pure k=2 = C₄ breaking + staggered mass, both** |
+| Spectral k2 spontaneous vs hand-put | `exp7_k2_spontaneous` | **positive (hand-put = diagnostic)** | the Mexican hat has curvature >0 at the symmetric point (anisotropy +260, mass +92) → breaking C₄/adding mass are both **hand-put**; but the π-flux reward ∝t_x²t_y² locks isotropy → **T²=−1 spontaneous, the cleanup hand-put (diagnostic)** |
+| Spectral k2 full SU(2) algebra | `exp7_k2_su2_algebra` | **positive (automatic theorem)** | Kramers ⟹ spin-1/2 SU(2) algebra (J_i=V⨁σ_i/2V†, four verifications ~1e-15, J²=3/4, J_z=±1/2); the formal/emergent (pseudospin, dense) is not physical/input; the gate narrows to uniqueness |
+| Uniqueness (route 1) | `exp7_k2_uniqueness` | **positive (by a pushed theorem)** | the signature (γ⁰) and SU(2) (J₀) are two faces of the same object [[0,1],[-1,0]] — the unique minimal realization of "directed distinction" (J²=−I) (a=±1); narrowed to "directed ⟹ antisymmetric" |
+| S²→Hopf→three dimensions | `exp7_k2_hopf` | **positive (standard topology attached)** | SU(2)≅S³ (quaternions) → fracture→S² (Hopf map) → Hopf charge (π₃(S²)=ℤ) → only in 3D; three dimensions built into SU(2)≅S³ |
+| Clifford algebra / spin connection | `exp7_k2_clifford` | **positive (gap 1 located)** | directed distinction + SU(2)≅S³ → 4×4 Dirac, Clifford signature −+++ error 0; 2×2 cannot fit Cl(3,1) → the rope = "2×2→4×4" (the spin-geometry bridge) |
+| Spin connection 2×2→4×4 spontaneous | `exp7_k2_chiral` | **positive (gap 1 opened)** | the π-flux D spontaneously carries chirality Γ (bipartite, spectrum ±E error ~1e-15) + Kramers T²=−1 → AZ combination = DIII class = 4×4 Dirac; zero-mode quadruple = 2 chiral × 2 Kramers; the Dirac-type J (ΓJ=−JΓ) constructed with error ~1e-15. Next gate = welding into a gauge-covariant ω_μ |
+| Algebra A·first-order condition | `exp_algebra_A_firstorder` / `_bimodule` / `_edgespace` | **positive (three theorems + full scan)** | ① equal moduli = no-preferred-direction (S_N transitivity ⟹ constant); ② the first-order condition ⟹ diagonal commutative A on a connected graph is trivial ([[D,a],b]ᵢⱼ=Dᵢⱼ(aⱼ-aᵢ)(bⱼ-bᵢ)); ③ M_N ⟹ D=0. Full numerical spectrum: A=ℂ^16 34 violations, A=M_16 322 violations, A=ℂ trivial 0; the bimodule J=K degenerates to one-sided, J=T (Kramers) incompatible with the point algebra; path-algebra embedding kills the vertices → D=0; all four candidates for the edge space ∂+∂* die ⟹ **the standard first-order condition has no solution for the discrete relation; the unique way out = the Standard-Model finite part (A=ℂ⊕ℍ⊕M₃ + charge conjugation J)** |
+| Spin connection·route 1 | `exp_spin_connection_lattice` / `_localJ` / `exp_pi_flux_3D` | **positive (gauge law verified + distinction + framework assault + S² order parameter + 3D)** | framework connection Uᵢⱼ=gᵢgⱼ⁻¹: lattice gauge law err 6.7e-16, continuum limit ω→gωg⁻¹+gdg⁻¹ err 4e-10. **Key distinction**: the D edge phase is a U(1) π flux (16 plaquette holonomy=−1, Chern=8), **not** an SU(2) spin connection. **Framework assault**: the minimal Kramers object = the plaquette (face); a local J_p exists but is gauge; the physics = uniform π flux (Z₂). **S² order parameter**: winding=0 (Z₂ = the SU(2) center → one point); a non-trivial S² is a 3D object (Hopf charge). **3D π flux** (4×4×4): Kramers + three pairs of anticommuting magnetic translations (3D up-down). **Overall: algebra A / route 1 / framework / S² — four lines hit the same wall = global-SU(2) localization = the third layer (2D→3D, Hopf)** |
+| Paid Bridge 2·irreducible decomposition | `exp_pi_flux_3D_irreps` | **positive (rigorous proof SU(2) lives in momentum space)** | magnetic translations Tₓ,T_y,T_z generate Cl(3): three anticommuting pairs, Tᵢ² commuting (eigenvalues ±1), χ=TₓT_yT_z central. The irreducible decomposition = 32 two-dimensional Pauli blocks organized entirely by momentum labels (sₓ,s_y,s_z,χ); position diagnostics (PR=32, var(x)=1.25=uniform) prove they are **all plane waves (momentum space), not real-space localized**. → Paid Bridge 2 = momentum-space SU(2) → real-space S² field = Wannier localization (the topological obstruction = the Hopf-charge origin, unproven) |
+| Paid Bridge 2·generator localization | `exp_pi_flux_3D_localize` | **positive (SU(2) generators = magnetic translations = non-local spins)** | the global SU(2) generators (32 Pauli blocks) transformed to the position basis = the magnetic translations Tₓ,T_y,T_z **themselves** (an identity; PR=1, diagonal fraction=0 = a fixed-point-free permutation). → the π-flux SU(2) = **momentum SU(2)** (translation generators), a non-local spin; Paid Bridge 2 = momentum SU(2) → spin SU(2) = the spin connection ω_μ |
+| Paid Bridge 2·first wall | `exp_pi_flux_3D_first_wall` | **positive (SU(2) generators = link operators, not site)** | PₓTᵢPₓ=0 exactly (single-point projection = 0); Tᵢ diagonal weight = 0, nonzero on N edges → magnetic translations are **link operators** (edges), not site operators (points). Paid Bridge 2 = link SU(2) → site SU(2) = Wannier localization (topological obstruction = Hopf charge) |
+| Paid Bridge 2·curvature/ω_μ | `exp_pi_flux_3D_curvature` | **positive (ω_μ already built into the magnetic translations)** | curvature F_μν=[T_μ,T_ν]=2T_μT_ν (anticommuting, traceless, SU(2)-like), F²=−4s_μs_νI. → T_μ = translation + U(1) flux + SU(2) spin, **unified**; ω_μ **already built in**; Paid Bridge 2 = **separation** (splitting SU(2) out of U(1) and localizing it), not "construction from nothing" |
+| Paid Bridge 2·separation inseparable | `exp_pi_flux_3D_separation` | **positive (SU(2) is the emergence of U(1), inseparable)** | with flux {T_x,T_y}=0 (anticommuting→SU(2)); without flux {T_x,T_y}=16 (commuting→no SU(2)). → SU(2) is the emergence of the U(1) phase; removing the phase removes SU(2); **a pure-SU(2) ω_μ does not exist in the π flux**; a non-trivial ω_μ needs a different non-trivial topological system |
+| Paid Bridge 2·quantization bypasses separation | `exp_pi_flux_3D_quantum_separation` | **positive (the separation wall is classical; quantization bypasses it)** | classical SU(2) (anticommuting magnetic translations) depends on the flux (removing the flux: {T_x,T_y} 0→16); quantum SU(2)_k (finite N→δ=2cos(π/(N+1)) Chebyshev truncation) is flux-independent (verified N=3..8). → the separation-inseparability is a **classical** wall; quantization walks around it |
+| Paid Bridge 2·non-trivial Hopf-charge origin | `exp_pi_flux_3D_quantum_hopf` | **positive (origin = the full SU(2)_k, not Z₂)** | the classical Z₂ (±I) Hopf map → one point (trivial S²); the full SU(2) (non-center) → covers S² (north→south pole, non-trivial). → the origin of a non-trivial Hopf charge = the quantized **full** SU(2)_k |
+| Paid Bridge 2·localization by quantization | `exp_pi_flux_3D_quantum_localize` | **positive (quantization turns global translations into local pairings)** | classical SU(2) (magnetic translations) = global translations (P_xT_xP_x=0); quantum SU(2)_k (Temperley–Lieb e_i) = nearest-point pairing (site-local). → localization is done by quantization |
+| Paid Bridge 2·string↔lattice | `exp_tl_string_site` | **positive (classical string = spin-1/2 line holds + q-deformation forks)** | classical δ=2: $e_i$ = the nearest-spin singlet projection, the string = a spin-1/2 line, endpoints = the Bloch sphere S² (braiding holds, local $[e_1,M_{q3}]=0$). q-deformation: the recoupling coefficient 1/4 forces δ²=4 → **the spin-1/2 tensor product gives only δ=2**; the q-deformation (δ = quantum dimension ≠2) needs the diagram basis (loop model) |
+| Paid Bridge 2·layer-2 loop model | `exp_loop_model` | **positive (the q-deformed TL holds on the diagram basis)** | diagram basis (non-crossing pairings) dimension = Catalan C₄=14 (≠ 2⁴=16 of spin-1/2); the three TL relations (e²=δe, eee=e, distant) hold for k=1..10; Markov trace tr(1)=1, tr(e₁)=1/δ; JW truncation D_{k+1}=0; loop weight = quantum dimension 2cos(π/(k+2)), the loop = the S¹ fiber. ⚠️ code bug: `exp_jones` etc. use A=q^{1/4} — should be q^{1/2} |
+| Paid Bridge 2·lattice embedding | `exp_loop_lattice` | **positive (the 6-vertex loop weight = quantum dimension)** | 6-vertex weights a=sin(γ-u), b=sin(u), c=sinγ give loop weight n=(a²+b²-c²)/(ab)=−2cosγ=−(q+q⁻¹) (exact for k=1..10); the q-deformation lives not in the singlet vector (q-singlet recoupling still c=1/4→δ=2) but in the 6-vertex weights. The abstract string diagram = the lattice 6-vertex loop worldline |
+| Paid Bridge 2·layer-3 criterion 1 | `exp_s2_probe` | **negative (establishes U(1), not S²)** | XXZ-chain symmetry: at the q-deformation point Δ=cos(π/(k+2))<1, [H,S²]≠0 (SO(3) broken, only U(1) left; exact for k=2..10); the S² field exists only at Δ=1 (isotropic, δ=2). → the q-deformed continuum limit gives U(1), not S²; the Paid Bridge 2 S² field needs an extra construction (WZW boundary / algebraic S²_q) |
+| Paid Bridge 2·layer-3 route-2 recon | `exp_s2q_probe` | **positive (S²_q = the truncated quantum sphere)** | quantum dimension d_j=[2j+1]_q=sin((2j+1)γ)/sinγ, truncated at j=0..k/2 (d_{k/2}=1, d_{k/2+1/2}=0, exact for k=2..10); k→∞ restores 2j+1 (classical dimension); the coordinate block d_1=[3]_q→3 (the three S² coordinates). At the fusion-category level, no "boundary" concept needed |
+| Paid Bridge 2·layer-3 q-6j | `exp_s2q_cg` | **finding (the standard inner-product orthogonality is broken by the q-deformation)** | V_{1/2}⊗V_{1/2}=V_0⊕V_1: the q-singlet correctly annihilates Δ(E),Δ(F); but ⟨s_q\|1,0⟩_std=(1−q⁻²)/2≠0 (exact for k=2..10), because Δ(F) is non-Hermitian. Fusion orthogonal decomposition needs the invariant inner product / JW idempotents, not the standard orthogonal projection; restored at q→1 |
+| Paid Bridge 2·layer-3 q-limit | `exp_qclassical_limit` | **positive (line 1: SO_q(3)→SO(3) rigorous)** | the V_1 q-deformed representation satisfies the U_q(su2) relations exactly (~1e-16); q→1 converges to classical j=1 (E→J_+, F→J_-, K→2J_z; k=500 error 1e-5, monotone); so(3) [Jx,Jy]=iJz (2e-16). Line 2 (quantum Hopf charge → classical) open |
+| Discrete→continuous·iℏ touchstone | `exp_wielandt_wintner` | **established (the real bridge = observer internalization)** | Tr[X,P]=0 for all finite N (Wielandt–Wintner); [X,P] off-diagonal ≈ i/2, diagonal = 0 → finite dimension cannot give iℏI. Coarse-graining / large-N expansion is a disguised "taking the limit"; the real bridge = observer algebras Type III→II (dictionary item 7) |
+| Bridge A·time included | `exp_time_action` | **positive (time-inclusion closed)** | the signature (D²=−D_t²+D_x², J entering S[D] through γ⁰²=−1) and the evolution (H=γ⁰γ¹p Hermitian) are self-consistent from the same D; [J,K]=2γ⁰γ¹p≠0 is a **feature and is time-inclusion itself** (anticommutation ⟹ cross-term cancellation ⟹ clean signature; commutation ⟹ signature polluted by 2γ⁰γ¹D_tD_x). Remaining: curvature + fermion terms |
+| Discrete crossed-product probe | `exp_crossed_product` | **negative (the discrete cannot give Type II)** | the discrete "observation = adding a clock" (J coupled to Z₄) gives the crossed product A⋊Z₄ = 16-dim Type I (finite); Type II needs a continuous clock ℝ = infinite dimension = the "discrete→continuous" wall. No discrete shortcut from Type III to II |
+| Holographic-flip probe | `exp_holographic_probe` | **negative (the flip does not bypass the wall)** | the "finite dimension = boundary projection" flip does not bypass "discrete→continuous": holographic decoding (HaPPY) reconstructs a finite-dim Type I bulk (M_{2^k}, 4/16/64/256/65536); a continuous Type II bulk needs the k→∞ continuum limit. The flip's value = directionality (decoding has tools), not existence (the wall remains) |
+| Resonance probe (Deng Yu's idea) | `exp_spectrum_resonance` | **partial (resonance → band clustering, but not to Type II)** | the π-flux spectrum under resonance (231 Kramers pairs + Dirac dispersion) clusters into bands / van Hove (std 0.170 vs uniform 0.010), not uniform-discrete; but bands are still a finite spectrum; Type II still needs N→∞ |
+| Wall sharpened (band vs algebra) | `exp_band_vs_spectrum` | **sharpened (the continuum splits into two layers)** | the band E(k) is an analytic function of k (a continuous interval [−2√2,2√2], exists at finite N, recoverable); but the spectrum is 256 discrete eigenvalues (finite-dim, and a countable union even as N→∞). Resonance restores "band continuity", not "algebraic infinite dimension" (Type II) — the real wall = "band continuity → algebraic infinite dimension" |
+| Self-reference probe | `exp_self_reference` | **negative (self-reference cannot give Type II)** | the discrete modular flow σ_n=ρ^n x ρ^{-n} spans ≤N²=16 dims (Type I); the infinite recursive inductive limit = an AF algebra; its weak closure = the hyperfinite II₁ factor = N→∞. The self-reference concept is right (infinite = recursion, not size), but the mathematics = an N→∞ inductive limit, not a bypass |
+| All-things-rest probe | `exp_rest` | **negative (rest generating motion cannot give Type II)** | the modular flow σ_t=ρ^{it}xρ^{-it} of a finite-dim state is inner; the orbit = the unit circle (continuous) but the algebra (fixed points N-dim + generators ≤N²) is Type I. Continuous motion ≠ algebraic infinite dimension; Type II needs outer automorphisms (Type III modular flow) = infinite-dim states |
+| Self-reflective-map probe | `exp_reflexive_map` | **negative (φ=J-conjugation is an involution, cannot give Type II)** | "observation = directed distinction" algebraized as φ(x)=JxJ⁻¹ (J²=−I) → the involution φ²=id; fixed points = the J-centralizer, N²/2 dims; generates M_N. Directed distinction = a finite-order involution, cannot give infinite recursion |
+| Reflexivity mathematics·positive construction | `exp_self_referential_algebra` | **positive (reflexivity = the hyperfinite Type II₁ factor R)** | the inductive limit of observing infinite recursion D_n=M_{N^{2^n}} = the hyperfinite factor R: infinite-dimensional (N^{2^n}→∞) + finite trace τ(1)=1 (continuous trace) + no minimal projections. Reflexivity is not a blank — it is the hyperfinite factor R; the Type II₁ structure is explicit |
+| Observation = conditional expectation (the static flip) | `exp_observer_projection` | **positive (direction flipped: observation = cutting)** | observation = the conditional expectation E:R→D (trace-preserving projection), E²=E, τ(E(x))=τ(x). Observation is an "infinite→finite" projection (doable), not "finite→infinite" (unreachable). R the ontology (static), D the phenomenon (dynamic); "all things rest" lands |
+| Forcing 3D·Jones discriminator | `exp_force3d_jones_toy` | **positive (roundabout but usable)** | Jones distinguishes 2D trivial (σ⁰→d) vs 3D Hopf (σ²→−A⁴−A⁻⁴); TL₂ Markov-trace recursion, err ~1e-15 |
+| Forcing 3D·action term | `exp_force3d_jones_action` | **positive (roundabout but usable)** | S_link=−ν\|V(σ^k)−V(σ⁰)\|: σ⁰ (2D) rewarded 0, σ² (3D) rewarded −1.85 |
+| Forcing 3D·reading k | `exp_force3d_read_k` | **positive (roundabout but usable)** | ring structure→crossings→Gauss linking (2D=0/3D=−1)→k→S_link |
+| **Forcing 3D·closure (up-down)** | `exp_force3d_updown` | **✅ final conclusion** | **up-down = π-flux anticommutation T_xT_y=−T_yT_x** (\|anti\|≈0, \|comm\|=2, holonomy=−1), inside D's own structure, not presupposed; anticommutation = non-Abelian = SU(2) = internal three dimensions (SU(2)≅S³) → **forcing 3D closes** |
+| Scale·edge spacing | `exp_scale_chebyshev` | **positive** | Chebyshev-zero edge spacing = 3π²/N² ~ N⁻² (scale generation); interior 2π/N |
+| Loop-gas partition | `exp_partition_unitroot` | **negative** | the loop-gas Z(A)=Σd(A)^c has no peak at roots of unity, prefers the classical limit (stage-2a closure evidence) |
+| Phase interference | `exp_phase_interference` | **negative** | the plaquette-phase integral e^{iS} is separable → Φ uniform (stage-2a closure evidence) |
+| Exp6a Hopf | `exp6a_hopf_charge` | **partial** | Q_H=(0, 0.99983, 3.604); Q=2 not converged → pass=false |
+| Spectral flow | `exp_spectral_flow` | **not as expected** | flow=0 (expected 1); crossings=4; E0≈7e-16 |
+| η framing | `exp_eta_framing` | documentation record | no json; see the detailed table |
+| Spectral-dim comparison | `exp_spectral_dim_compare` | documentation record | no json; see the detailed table |
+| Dimension comparison | `exp_space_dim_compare` | **negative** | no json; documented: warm all hit=1, cold prefers low dimension |
+| String-net sanity | `exp_string_net_condensation` | **frozen** | TEE k=1..5 ≈ 0.693…2.923 |
+| Born | `exp_born_deviation` | **pass** | SO(3) bias ≈6e-16; preferred-direction bias ≈0.50 |
+| Entanglement area law | `exp_entanglement_area_law` | **pass** | S_loc~0.15 ln L; S_rand~0.38 L |
+| Area law + dimension | `exp_entanglement_area_law_dim` | **pass** | slopes 1.25 / 2.25 |
+| Area = locality | `exp_area_law_locality` | **pass** | chain area vs random volume |
+| Bare reconnection | `exp_bare_reconnection` | **negative** | N=30, 1e5 steps, no self-organization |
+| Phase connection | `exp_phase_connection` | **pass (negative leaning)** | S_top → −4; flat |
 | Wilson Q | `exp_wilson_invariant` | **pass** | max_dev=0 |
-| SU(2) Wilson | `exp_su2_wilson` | **pass** | skein 成立 |
-| 群交换子 L | `exp_group_commutator` | **pass+边界** | SU(2) L_mean≈0.748；U(1) L=0 |
-| YBE | `exp_yang_baxter` | **pass** | 误差 ~1e-16 |
-| Jones | `exp_jones` | **pass** | 平凡 ≠ Hopf |
-| 配对↔交叉 | `exp_pairing_to_braid` | **pass** | skein 一致 |
-| 辫子→Jones | `exp_braid_word_to_jones` | **pass** | 21 checks |
-| A 从哪来 | `exp_quantization_condition` | **pass（边界）** | 经典 A 自由 |
-| Jones–Wenzl | `exp_jones_wenzl` | **pass** | 截断逼单位根 |
-| 关系→拓扑 | `exp_relation_to_topology` | **pass（边界）** | 投影幂等；截断=Chebyshev 零 |
-| 有限 N | `exp_finite_quantization` | **pass** | Chebyshev 恒等式成立 |
-| 纯谱选 3+1 | — | out of scope | — |
+| SU(2) Wilson | `exp_su2_wilson` | **pass** | skein holds |
+| Group commutator L | `exp_group_commutator` | **pass+boundary** | SU(2) L_mean≈0.748; U(1) L=0 |
+| YBE | `exp_yang_baxter` | **pass** | error ~1e-16 |
+| Jones | `exp_jones` | **pass** | trivial ≠ Hopf |
+| Pairing↔crossing | `exp_pairing_to_braid` | **pass** | skein consistent |
+| Braid→Jones | `exp_braid_word_to_jones` | **pass** | 21 checks |
+| Where A comes from | `exp_quantization_condition` | **pass (boundary)** | classical A free |
+| Jones–Wenzl | `exp_jones_wenzl` | **pass** | truncation forces roots of unity |
+| Relation→topology | `exp_relation_to_topology` | **pass (boundary)** | projections idempotent; truncation = Chebyshev zeros |
+| Finite N | `exp_finite_quantization` | **pass** | the Chebyshev identity holds |
+| Pure-spectral selection of 3+1 | — | out of scope | — |
 
 ---
 
 ## Closed
 
-- **已闭环**：量子化自指；欧氏环涌现（Exp1）；号差（Exp3）；零模（Exp4/5）
-- **已钉死（归档）**：干净三维近邻 hit=1.0（n=27）；Q_H(Q=1)≈0.99983；面积律 vs 体积律；辫子→Jones 正向链
-- **负结果钉子**：虚相位不给号差；经典曲率/热难产非平凡拓扑；裸重连无组织；纯 Tr(D²) 不选维；复现几何偏向低维（文档）；纯迹 Tr(D⁴) 压不出环（度约束下模长项偏好 dimer）；随机相位不自发 k=2（Exp7，GUE 全单态）
-- **已钉死（归档）**：π 磁通偶数尺寸（N=16/36/64）自对偶（T²=−1 Kramers 结构，J 验证误差~0）——「k=2 二元」藏在 π 磁通的涌现时间反演里，非随机相位（Exp7）
-- **已钉死（2026-09-11）**：3D π 磁通 SU(2) 在**动量空间**（磁平移 Tₓ,T_y,T_z 生成 Cl(3)，不可约分解 = 32 个泡利块全由动量标签组织、位置弥散 var(x)=均匀值）；且全局 SU(2) 生成元 = 磁平移 Tᵢ **本身**（恒等式，无固定点置换 = 非局域自旋）——付费桥 2 = 动量 SU(2) → 自旋 SU(2) = 自旋联络 ω_μ
-- **已钉死（2026-09-12）**：付费桥 2 层 2——q 变形 TL 在**图基（loop 模型/非交叉配对）**上成立（loop weight = 量子维度 2cos(π/(k+2))，tr(e₁)=1/δ，JW 截断 D_{k+1}=0，环 = S¹ = Hopf 纤维）；自旋 1/2 张量积只给 δ=2（recoupling 逼 δ²=4），故图基才是 q 变形 SU(2) 的正确表示。下一步 = 格点嵌入（honeycomb/6-vertex → 实空间 S² 场）
-- **已钉死（2026-09-12）**：「离散 → 连续」收敛——8 试探坐实「有限维给不了无限维」（iℏ 试金石 / crossed product / 全息 / 共振 / 自指 / 万物本静 / 自反映射），2 正面构造翻转方向（自反性 = 超有限 Type II₁ 因子 R，观察 = 条件期望 E）。最终 = 「二元论 → 一元论」翻转：本然连续（R 本体）、观察（E）切离散（D）。完整推导见 vault [[离散→连续：完整推导记录]]
-- **归档未过关**：Exp6a 的 Q=2；谱流 net flow≠1——复现时勿把 README 旧口头「全过」当真，以 json 为准
+- **Closed**: quantization self-reference; Euclidean ring emergence (Exp1); signature (Exp3); zero modes (Exp4/5)
+- **Pinned (archived)**: clean 3D nearest-neighbor hit=1.0 (n=27); Q_H(Q=1)≈0.99983; area law vs volume law; the braid→Jones forward chain
+- **Negative-result nails**: the imaginary phase does not give the signature; classical curvature/heat cannot produce non-trivial topology; bare reconnection does not self-organize; pure Tr(D²) does not select dimension; reproduced geometry prefers low dimension (documented); the pure-trace Tr(D⁴) cannot press out rings (under degree constraints the modulus term prefers dimers); random phase does not spontaneously give k=2 (Exp7, GUE all singlets)
+- **Pinned (archived)**: the π-flux even sizes (N=16/36/64) are self-dual (the T²=−1 Kramers structure, J-verification error ~0) — the "k=2 binary" hides in the π flux's emergent time reversal, not in random phases (Exp7)
+- **Pinned (2026-09-11)**: the 3D π-flux SU(2) lives in **momentum space** (magnetic translations Tₓ,T_y,T_z generate Cl(3); the irreducible decomposition = 32 Pauli blocks organized entirely by momentum labels, position spread var(x) = uniform); and the global SU(2) generators = the magnetic translations Tᵢ **themselves** (an identity; fixed-point-free = a non-local spin) — Paid Bridge 2 = momentum SU(2) → spin SU(2) = the spin connection ω_μ
+- **Pinned (2026-09-12)**: Paid Bridge 2 layer 2 — the q-deformed TL holds on the **diagram basis (loop model / non-crossing pairings)** (loop weight = quantum dimension 2cos(π/(k+2)), tr(e₁)=1/δ, JW truncation D_{k+1}=0, the loop = S¹ = the Hopf fiber); the spin-1/2 tensor product gives only δ=2 (recoupling forces δ²=4), so the diagram basis is the correct representation of q-deformed SU(2). Next = lattice embedding (honeycomb/6-vertex → the real-space S² field)
+- **Pinned (2026-09-12)**: the "discrete → continuous" convergence — 8 probes establish "finite dimension cannot give infinite dimension" (the iℏ touchstone / crossed product / holography / resonance / self-reference / all-things-rest / the self-reflective map), and 2 positive constructions flip the direction (reflexivity = the hyperfinite Type II₁ factor R; observation = the conditional expectation E). The final result = the "dualism → monism" flip: ontology is continuous (R), observation (E) cuts out the discrete (D). Full derivation in the vault 《离散→连续：完整推导记录》
+- **Archived, not passed**: Exp6a's Q=2; spectral flow net flow≠1 — when reproducing, do not trust the old README claim "all passed"; the json files are authoritative
 
 ---
 
 ## Experimental data
 
-以下数字来自当前仓库归档 json（除非标明「无 json」）。复现时对比同名字段即可。
+The numbers below come from the in-repo archived jsons (unless marked "no json"). When reproducing, compare the same field names.
 
-### Exp1 — 环近邻（`exp1_last_run.json`）
+### Exp1 — Ring neighbor (`exp1_last_run.json`)
 
-参数：n=6，lam=30，seeds 0–7。
+Parameters: n=6, lam=30, seeds 0–7.
 
-| 项 | 值 |
+| Item | Value |
 |----|-----|
-| pass | true（判据：环盆地比例 ≥0.25 等） |
-| n_ring_basins | **3 / 8**（fraction **0.375**） |
+| pass | true (criterion: ring-basin fraction ≥0.25 etc.) |
+| n_ring_basins | **3 / 8** (fraction **0.375**) |
 | best_S | **11.903131556922** |
 | best_geo | **0.003130630923** |
 | best_neighbor_hit_rate | **1.0** |
 | best_strength_ratio | **6.23e-6** |
 
-环盆地种子（hit=1）：0、2、4（S≈11.903–11.904）。失败种子 S 量级 10²、hit 0.5–0.83。
+Ring-basin seeds (hit=1): 0, 2, 4 (S≈11.903–11.904). Failed seeds have S of order 10² and hit 0.5–0.83.
 
 ```bash
 python -m experiments.exp1_ring_neighbor --n 6 --lam 30 --seeds 8
 ```
 
-### Exp2 — Tr(D⁴) 虚相位（`exp2_last_run.json`）
+### Exp2 — Tr(D⁴) imaginary phase (`exp2_last_run.json`)
 
-| 项 | 值 |
+| Item | Value |
 |----|-----|
 | pass | **false** |
-| Protocol A | 全图案 TrD2=12，**TrD4=36.0**，S=48；imag 不优于 all_real |
-| Protocol B | 好种子 0,2,4；frac_free_lower_TrD4=**0**；ΔTrD4(free−real)≈+4.5~+4.7 |
+| Protocol A | all patterns TrD2=12, **TrD4=36.0**, S=48; imag not better than all_real |
+| Protocol B | good seeds 0,2,4; frac_free_lower_TrD4=**0**; ΔTrD4(free−real)≈+4.5~+4.7 |
 
-解析：等模环 Tr(D⁴)=6n（n=6→36），与边相位无关。
+Reading: on an equal-modulus ring Tr(D⁴)=6n (n=6→36), independent of the edge phase.
 
-### Exp3 — Dirac 号差（`exp3_last_run.json`）
+### Exp3 — Dirac signature (`exp3_last_run.json`)
 
-| 构型 | n_pos | n_neg | n_zero | indefinite |
+| Configuration | n_pos | n_neg | n_zero | indefinite |
 |------|------:|------:|-------:|:----------:|
 | Euclidean | 112 | 0 | 16 | false |
-| Lorentzian | 48 | 48 | 32 | **true**（eig 约 ±3.411） |
+| Lorentzian | 48 | 48 | 32 | **true** (eig ≈ ±3.411) |
 
-pass=**true**。
+pass=**true**.
 
-### Exp4 — Jackiw–Rebbi（`exp4_last_run.json`）
+### Exp4 — Jackiw–Rebbi (`exp4_last_run.json`)
 
-n_sites=400。
+n_sites=400.
 
-| 构型 | n_zero | eig_min_abs |
+| Configuration | n_zero | eig_min_abs |
 |------|-------:|-------------:|
-| 均匀质量 | 0 | ≈1.000 |
-| 畴壁 | **2**（位点 200,200） | ≈8.87e-18 |
+| uniform mass | 0 | ≈1.000 |
+| domain wall | **2** (sites 200,200) | ≈8.87e-18 |
 
-fermion_doubling=2；pass=**true**。
+fermion_doubling=2; pass=**true**.
 
-### Exp5 — 陈数（`exp5_last_run.json`）
+### Exp5 — Chern number (`exp5_last_run.json`)
 
-Nx=Ny=30，plaquettes=841。
+Nx=Ny=30, plaquettes=841.
 
-| 磁场 | chern_flux | n_zero |
+| Magnetic field | chern_flux | n_zero |
 |------|-----------:|-------:|
 | Φ=0 | 0 | 0 |
 | Φ≠0 | ≈8.000 | **16** |
 
-pass=**true**。
+pass=**true**.
 
-### Exp1 v2 — 磁通惩罚（`exp1_v2_last_run.json`）
+### Exp1 v2 — Flux penalty (`exp1_v2_last_run.json`)
 
 | μ | mean_flux | mean_pi_frac | mean abs(sin φ) |
 |---|----------:|-------------:|-------------:|
@@ -277,30 +249,30 @@ pass=**true**。
 | 1 | 1.65e-5 | 0.438 | 0.635 |
 | 10 | 1.11e-7 | 0.381 | 0.635 |
 
-结论：flux 被压；**phases_flattened_to_real=false**（压到 0/π 的 Z₂，不是全实）。
+Conclusion: the flux is suppressed; **phases_flattened_to_real=false** (suppressed to the 0/π Z₂, not to all-real).
 
-### Exp1 v3 — 曲率定义（`exp1_v3_last_run.json`）
+### Exp1 v3 — Curvature definition (`exp1_v3_last_run.json`)
 
-| kind | mean_pi_frac | mean_quarter_frac | 行为 |
+| kind | mean_pi_frac | mean_quarter_frac | behavior |
 |------|-------------:|------------------:|------|
-| sin | 0.4375 | — | 允许 π 通量（Z₂） |
-| wilson | **0** | — | 压到零磁通 |
-| cos | 0 | **1.0** | 全锁 ±π/2 |
+| sin | 0.4375 | — | allows π flux (Z₂) |
+| wilson | **0** | — | suppressed to zero flux |
+| cos | 0 | **1.0** | all locked to ±π/2 |
 
-### Exp1 v4 — MCMC（`exp1_v4_last_run.json`）
+### Exp1 v4 — MCMC (`exp1_v4_last_run.json`)
 
-seeds 0–3。
+seeds 0–3.
 
-| β | π_frac 均值 | mean_flux | accept |
+| β | π_frac mean | mean_flux | accept |
 |---|------------:|----------:|-------:|
 | 0.01 | 0.313 | 9.537 | 0.995 |
 | 0.1 | 0.332 | 9.278 | 0.945 |
 | 1 | 0.389 | 6.817 | 0.466 |
 | 10 | 0.513 | 0.499 | **0.0014** |
 
-`degeneracy_intact=false`（脚本判据：跨 β 是否保持 π_frac~0.5）。物理解读仍是：低温未可靠打破 0/π；β=10 接受率过低，**未充分热化**。
+`degeneracy_intact=false` (the script criterion: whether π_frac~0.5 is preserved across β). Physical reading: at low temperature the 0/π is not reliably broken; the β=10 acceptance rate is too low, **insufficiently thermalized**.
 
-### 迹反常（`exp_trace_anomaly_last_run.json`）
+### Trace anomaly (`exp_trace_anomaly_last_run.json`)
 
 | g | resid_slope_vs_ln λ |
 |---|--------------------:|
@@ -308,150 +280,150 @@ seeds 0–3。
 | 0.3 | −11.33 |
 | 1.0 | −7.69 |
 
-analytic g=0 Tr ln M₂ ≈ 4.15888。定位：0 维玩具，不是时空迹反常证明。
+analytic g=0 Tr ln M₂ ≈ 4.15888. Position: a 0-dim toy, not a proof of the spacetime trace anomaly.
 
-### 量子化自指（`exp_quantization_selfref_last_run.json`）
+### Quantization self-reference (`exp_quantization_selfref_last_run.json`)
 
-| 子实验 | 结果 |
+| Sub-experiment | Result |
 |--------|------|
-| A | commutator_nonzero；matches_2i_sigma2 |
-| B | eps=0.5；break_energies=[0, 0.25, 1, 2.25, 4]；min_nonzero=**0.25=ε²** |
-| C | overlap 0.346 → **1.0**（坍缩） |
+| A | commutator_nonzero; matches_2i_sigma2 |
+| B | eps=0.5; break_energies=[0, 0.25, 1, 2.25, 4]; min_nonzero=**0.25=ε²** |
+| C | overlap 0.346 → **1.0** (collapse) |
 
-### 空间涌现
+### Space emergence
 
-**干净 / 暖启动类（`exp_space_3d_clean_last_run.json`）** — n=27（3³），lam=30：
+**Clean / warm-start class (`exp_space_3d_clean_last_run.json`)** — n=27 (3³), lam=30:
 
-| 项 | 值 |
+| Item | Value |
 |----|-----|
 | mean_hit_top6 | **1.0** |
 | mean_geo | **9.80e-4** |
 | mean_degree | 3.0 |
 
-**冷随机（`exp_space_3d_last_run.json`）** — n=8 网格种子：mean_hit≈**0.729**，mean_fp≈0.25。
+**Cold random (`exp_space_3d_last_run.json`)** — n=8 grid seeds: mean_hit≈**0.729**, mean_fp≈0.25.
 
-**退火（`exp_space_3d_anneal_last_run.json`）** — 5 seeds：mean_hit_top6≈**0.817**，best≈**0.904**，n_clean=1。
+**Anneal (`exp_space_3d_anneal_last_run.json`)** — 5 seeds: mean_hit_top6≈**0.817**, best≈**0.904**, n_clean=1.
 
-**冷启动纯 Tr(D²)（`exp_cold_start_last_run.json`）**：TrD2 → ~1e-14；谱维塌缩（负结果）。
+**Cold-start pure Tr(D²) (`exp_cold_start_last_run.json`)**: TrD2 → ~1e-14; the spectral dimension collapses (negative result).
 
-### 纯迹作用量选维（`exp_pure_spectral_last_run.json`）
+### Pure-trace selection of dimension (`exp_pure_spectral_last_run.json`)
 
-作用量 S=-α Tr(D²)+β Tr(D⁴)+γΣᵢ[(D²)ᵢᵢ-c]²（冷启动、无预设距离）。
+Action S=−α Tr(D²)+β Tr(D⁴)+γΣᵢ[(D²)ᵢᵢ−c]² (cold start, no preset distance).
 
-- 恒等式验证（环 C6 / K6 / 随机厄米）err 全 = 0；
-- 原始参数（N=6, α=2, β=0.5, γ=10, c=1）：4 seed 全停 S≈-9.14，d_h≈1.048，结构乱跳，**非近邻环**；
-- 解析比较（dimer / ring / complete）：N=6,c=1 → −9.0 / −7.5 / +0.6；N=6,c=2 → −12.0 / −6.0 / +26.4；**dimer 恒最优**。
+- Identity verification (ring C6 / K6 / random Hermitian) err all = 0;
+- Original parameters (N=6, α=2, β=0.5, γ=10, c=1): 4 seeds all stop at S≈−9.14, d_h≈1.048, structures jumping around, **not the nearest-neighbor ring**;
+- Analytic comparison (dimer / ring / complete): N=6,c=1 → −9.0 / −7.5 / +0.6; N=6,c=2 → −12.0 / −6.0 / +26.4; **the dimer is always optimal**.
 
-结论：纯迹作用量解决了纯 Tr(D²) 塌缩（d_h 锁到 c），但选不出环——「选维」正杠杆是曲率（4 环 holonomy），不是 Tr(D⁴) 模长惩罚。详见 vault《纯迹作用量的精确分解与冷启动选维》。
+Conclusion: the pure-trace action fixes the pure-Tr(D²) collapse (d_h locked to c), but cannot select the ring — the real "dimension-selecting" lever is the curvature (4-cycle holonomy), not the Tr(D⁴) modulus penalty. See the vault note.
 
-### 纯迹·锁 4-regular + 曲率（`exp_pure_spectral_4reg_last_run.json`）
+### Pure-trace · locked 4-regular + curvature (`exp_pure_spectral_4reg_last_run.json`)
 
-作用量 S=-α Tr(D²)+γΣ(d_h-c)²+δΣ(Σⱼ r_hj⁴-c²/m)²+νΣ rₚrod(1+cosΦ)（4 次度约束锁 4-regular + 曲率项奖励 π 磁通）。
+Action S=−α Tr(D²)+γΣ(d_h−c)²+δΣ(Σⱼ r_hj⁴−c²/m)²+νΣ rₚrod(1+cosΦ) (the 4th-power degree constraint locks 4-regularity + the curvature term rewards π flux).
 
-- 杀 dimer 对照（`exp_pure_spectral2d`）：μΣ r⁴ 把结构推向完全图 K9（负结果）；
-- 4 次度约束干净锁定 4-regular（排除 dimer/环/完全图）；
-- 曲率项：8 seed 冷启动，seed=1 自发长出 **toroidal 3×3 + 9 个 π 磁通 plaquette**（度数全 4、89% π 磁通）；4 seed 4-regular、3 seed 局部极小。
+- Dimer-killing control (`exp_pure_spectral2d`): μΣ r⁴ pushes the structure toward the complete graph K9 (negative result);
+- The 4th-power degree constraint cleanly locks 4-regular (dimer/ring/complete excluded);
+- The curvature term: 8 cold-start seeds; seed=1 spontaneously grows the **toroidal 3×3 + 9 π-flux plaquettes** (all degrees 4, 89% π flux); 4 seeds 4-regular, 3 seeds local minima.
 
-结论：**「从纯代数 D 自发选二维 + π 磁通」可实现**，但收敛难（局部极小）+ 曲率项不唯一锁定 toroidal + 谱维数小图伪影（0.5–1.6，需 N=16 重测）。
+Conclusion: **"spontaneous 2D + π-flux selection from pure algebraic D" is achievable**, but the convergence is hard (local minima) + the curvature term does not uniquely lock toroidal + small-graph spectral-dimension artifacts (0.5–1.6, needs N=16 re-measurement).
 
-### π 磁通支线（`exp_pi_flux_*.py`）
+### The π-flux branch (`exp_pi_flux_*.py`)
 
-π 磁通 toroidal 的拓扑性质探查（严谨数值见 vault《纯迹作用量：精确恒等式与自发二维涌现（严谨数值记录）》第九节）。
+Topological-property probes of the π-flux torus (rigorous numerics in the vault note §9).
 
-- **零模数**（`exp_pi_flux_dirac`）：π 磁通 N=4→4、6→0、8→4、10→0、12→4（4/0 交替）；无磁通 2N−2 随 N 线性 → **4 个孤立 Dirac 点**（vs 无磁通 Fermi 面）。
-- **能隙**（`exp_pi_flux_mass`，N=8）：交错质量 m → **能隙 = m 精确**（0.2→0.2、0.5→0.5、1.0→1.0、2.0→2.0）。
-- **陈数**（`exp_pi_flux_chern3/4`，QWZ 校准 m=−1→−1、0→+1、1→+1、3→0）：交错质量及 σ_z/σ_y 型项陈数 = 0（dₓ=2cos²kₓin[0,2] 恒 ≥0，winding 恒 0）；边界态 0（`exp_pi_flux_edge`）；加实数次近邻 t₂ → 陈数分数 0.36–0.70（半金属）。
+- **Zero-mode count** (`exp_pi_flux_dirac`): π flux N=4→4, 6→0, 8→4, 10→0, 12→4 (4/0 alternating); without flux 2N−2 linear in N → **4 isolated Dirac points** (vs a Fermi surface without flux).
+- **Gap** (`exp_pi_flux_mass`, N=8): staggered mass m → **gap = m exactly** (0.2→0.2, 0.5→0.5, 1.0→1.0, 2.0→2.0).
+- **Chern number** (`exp_pi_flux_chern3/4`, QWZ calibration m=−1→−1, 0→+1, 1→+1, 3→0): with staggered mass and σ_z/σ_y-type terms the Chern number = 0 (dₓ=2cos²kₓ∈[0,2] always ≥0, winding always 0); 0 edge states (`exp_pi_flux_edge`); adding a real next-nearest-neighbor t₂ → fractional Chern 0.36–0.70 (semimetal).
 
-结论：**π 磁通正方格点陈数恒 0（拓扑平凡），要陈数拓扑须换 honeycomb（Haldane）或加自旋（Kane-Mele）**——「拓扑保护」这一环排除了正方格点。
+Conclusion: **the π-flux square lattice has Chern number identically 0 (topologically trivial); Chern topology needs honeycomb (Haldane) or spin (Kane–Mele)** — the "topological protection" link excludes the square lattice.
 
-### 自指产生曲率 + 逼三维（`exp_pure_spectral_selfref*`、`exp_toroidal_area_law`、`exp_linking_2d_3d`）
+### Self-reference generates curvature + forcing 3D (`exp_pure_spectral_selfref*`, `exp_toroidal_area_law`, `exp_linking_2d_3d`)
 
-> 2026-09-08 后半段。严谨数值见 vault《纯迹作用量：精确恒等式与自发二维涌现（严谨数值记录）》第十～十五节。
+> Second half of 2026-09-08. Rigorous numerics in the vault note §10–15.
 
-- **面积律**（`exp_toroidal_area_law`）：toroidal + π 磁通费米海纠缠熵走**面积律**（Ssim l¹.15）、随机图体积律 → 长出的 toroidal 是「真空间」。
-- **链接 2D/3D**（`exp_linking_2d_3d`）：Gauss 链接数 2D=0、3D(Hopf)=±1 → **缠绕（螺旋=双链）只能在 3D**。
-- **自指产生 π 磁通**（`exp_pure_spectral_selfref`）：纯迹墨西哥帽 S=-αTr(D²)+βTr(D⁴)（**无度约束、无曲率项**），冷启动 π 磁通 0.48–0.67 → **自指（割裂）自然产生曲率/π 磁通，不需要设计曲率项**。
-- **Tr(D⁶)/Tr(D⁸)**（`exp_pure_spectral_selfref2`）：加更长闭合弦，谱维仍 0.2–0.3 → 不选维（Tr(Dⁿ) 只数单条闭合弦）。
-- **SU(2) 版纯迹**（`exp_pure_spectral_su2`）：每条边 = 2×2 厄米矩阵（断裂最小单元 = SU(2)），冷启动偏向完全图 → 不选维。
+- **Area law** (`exp_toroidal_area_law`): the toroidal + π-flux Fermi-sea entanglement entropy obeys the **area law** (S~l^1.15), random graphs the volume law → the grown torus is "real space".
+- **Linking 2D/3D** (`exp_linking_2d_3d`): the Gauss linking number 2D=0, 3D (Hopf)=±1 → **linking (helix = double chain) lives only in 3D**.
+- **Self-reference produces π flux** (`exp_pure_spectral_selfref`): the pure-trace Mexican hat S=−αTr(D²)+βTr(D⁴) (**no degree constraint, no curvature term**), cold-start π flux 0.48–0.67 → **self-reference (the fracture) naturally produces curvature/π flux, no designed curvature term needed**.
+- **Tr(D⁶)/Tr(D⁸)** (`exp_pure_spectral_selfref2`): adding longer closed strings, the spectral dimension stays 0.2–0.3 → no dimension selection (Tr(Dⁿ) only counts single closed strings).
+- **The SU(2) pure-trace version** (`exp_pure_spectral_su2`): each edge = a 2×2 Hermitian matrix (the minimal breaking unit = SU(2)); cold start prefers the complete graph → no dimension selection.
 
-结论：**纯迹到不了三维（要 Hopf 拓扑 / 第三层）。** 三段机制完整——自指（割裂）产生曲率/π 磁通（U(1)）、断裂给 SU(2)（最小单元 2×2）、链接只在 3D——但「三维的自发生成」= 开放问题：纯迹不选维，要 Hopf 拓扑；「曲率/π 磁通的自发动力学」= 自指（割裂）产生曲率，动力 = 观察者缺陷视角（观察者代数 Type III→II）。见 vault [[纯迹作用量：精确恒等式与自发二维涌现（严谨数值记录）]]、[[字典观测点]] 十六号种子。
+Conclusion: **pure trace cannot reach three dimensions (Hopf topology / the third layer needed).** The three-segment mechanism is complete — self-reference (fracture) produces curvature/π flux (U(1)), breaking gives SU(2) (minimal unit 2×2), linking lives only in 3D — but "the spontaneous generation of three dimensions" is open: pure trace does not select dimension, Hopf topology is needed; the "spontaneous dynamics of curvature/π flux" = self-reference (fracture) produces curvature, the motive = the observer-defect viewpoint (observer algebras Type III→II).
 
-### 谱 k2 简并（Exp7，`exp7_k2_degeneracy`）
+### Spectral k2 degeneracy (Exp7, `exp7_k2_degeneracy`)
 
-> v4 第十节「逼三维 / 第三层」的 ① Exp7。判据 = 谱的客观简并结构（无预设聚类度量），严格化为「自对偶/四元数」（∃反幺 T、T²=−1、[T,D]=0 ⟺ 全偶重数，Kramers 定理）+ 构造性 J 验证。严谨数值见 vault《D谱k2简并：本征态是否自发聚成二元SU(2)（严谨数值记录）》。
+> v4 §10 "forcing 3D / the third layer" item ① Exp7. The criterion = the objective degeneracy structure of the spectrum (no preset clustering metric), rigorized as "self-dual/quaternionic" (∃ antiunitary T, T²=−1, [T,D]=0 ⟺ all multiplicities even, the Kramers theorem) + constructive J verification.
 
-- **随机相位**（toroidal 模长 + 每条边随机 θ_ij，300 实例，N=9..64）：精确 k2 占比恒 0（全单态，⟨r⟩≈0.60 = GUE）；近似 2% 简并与 GUE 零假设持平 → **无 k=2 信号**。
-- **π 磁通**（纯迹作用量长出的结构）：**偶数尺寸自对偶**——N=16/36/64 全偶重数、J 验证（反对称/幺正/对易/T²=−1）误差 ~0；N=9/25/49 含奇重数 → 非自对偶。规律：**自对偶 ⟺ n 偶**（Dirac 点在 (±π/2,±π/2)，落动量格 ⟺ n≡0 mod 4 → 零模；但自对偶只要 n 偶）。
-- **交错质量分离**（`exp7_k2_staggered_mass`）：Semenoff 质量 m(-1)^i+j 保 T²=−1 → 扫 m 全程自对偶（**T²=−1 内禀**）；N=36 无零模仍自对偶（**T²=−1 不依赖 Dirac 点**）。能带 E₀=±2√(cos² kₓ+cos² k_y)，质量后 E=±√(m²+E₀²)（精确验证：0→±m、±2→±√(m²+4)、±2√2→±√(m²+8)）。但 **±2 的 4 重格点简并纹丝不动**（Semenoff 质量抬不动，要破 C₄/各向异性跳变）。
-- **破 C₄ / 各向异性跳变**（`exp7_k2_break_c4`）：t_y→1+ε，±2(4) 劈成 ±2t_x(2)+±2t_y(2)，能带 E=±√((2t_ycos kₓ)²+(2tₓcos k_y)²) 精确验证（ε=0.3 实测 2.0/2.6/3.28 全中）。**但 0(4) Dirac 点不劈**（被 Dirac 结构保护、不靠 C₄）→ **「纯 k=2」= 破 C₄ + 交错质量 两者**（破 C₄ 抬 ±2 格点、质量 gap 0），得 8 个 Kramers 对。
-- **自发 vs 手放**（`exp7_k2_spontaneous`）：墨西哥帽 S=-αTr(D²)+βTr(D⁴) 在对称点曲率 >0（各向异性 +260、质量 +92）→ 破 C₄/加质量都是**手放**。但 π 磁通奖励 ∝ tₓ²t_y²（AM-GM 各向同性最大）→ **同一个机制既自发产生 T²=−1，又锁死 C₄**。结论：**T²=−1 自发、清理（破 C₄+质量）靠手放（诊断性，非生成性）**——「纯 k=2」是露出已自发的 Kramers 结构，不是造出 SU(2)。
-- **完整 SU(2) 代数**（`exp7_k2_su2_algebra`）：Kramers（全偶重数）⟹ spin-1/2 SU(2) 代数，**自动定理**——Jᵢ=V(⊕σᵢ/2)V^†，四验证（厄米/[Jᵢ,H]=0/[Jₓ,J_y]=iJ_z/Casimir J²=tfrac34）~1e-15，J_z=±tfrac12。但它是「形式/涌现」（pseudospin、J 稠密非局域），非「物理/输入」（spinless 无物理自旋）。**命门收窄为唯一性（为什么是 SU(2））。**
-- **π 磁通 + 相位扰动**：eps=0.05 即碎掉 k2 → 二重简并是离散对称保护，非泛型。
-- **纯环面（零相位）**：从不自对偶（格点平移简并混奇重单态，非 SU(2)）。
-- **对照**：四元数正控制 k2=1.000、⟨r⟩=0.674（GSE）；GUE k1=1.000。
+- **Random phases** (toroidal moduli + per-edge random θ_ij, 300 instances, N=9..64): the exact k2 fraction is identically 0 (all singlets, ⟨r⟩≈0.60 = GUE); the ~2% near-degeneracies are consistent with the GUE null hypothesis → **no k=2 signal**.
+- **π flux** (the structure grown by the pure-trace action): **even sizes self-dual** — N=16/36/64 all multiplicities even, J-verification (antisymmetric/unitary/commuting/T²=−1) error ~0; N=9/25/49 contain odd multiplicities → not self-dual. The rule: **self-dual ⟺ n even** (the Dirac points at (±π/2,±π/2) land on the momentum lattice ⟺ n≡0 mod 4 → zero modes; but self-duality only needs n even).
+- **Staggered-mass separation** (`exp7_k2_staggered_mass`): the Semenoff mass m(−1)^{i+j} preserves T²=−1 → self-dual across the whole m scan (**T²=−1 intrinsic**); N=36 without zero modes still self-dual (**T²=−1 does not depend on the Dirac points**). Bands E₀=±2√(cos²kₓ+cos²k_y); with mass E=±√(m²+E₀²) (verified exactly: 0→±m, ±2→±√(m²+4), ±2√2→±√(m²+8)). But **the 4-fold lattice degeneracy of ±2 does not move** (the Semenoff mass cannot lift it; C₄ breaking / anisotropic hopping needed).
+- **C₄ breaking / anisotropic hopping** (`exp7_k2_break_c4`): t_y→1+ε splits ±2(4) into ±2t_x(2)+±2t_y(2); the band E=±√((2t_ycos kₓ)²+(2tₓcos k_y)²) verified exactly (ε=0.3 measured 2.0/2.6/3.28 all hit). **But the 0(4) Dirac point does not split** (protected by the Dirac structure, not by C₄) → **"pure k=2" = C₄ breaking + staggered mass, both** (C₄ breaking lifts the ±2 lattice points, mass gaps the 0), giving 8 Kramers pairs.
+- **Spontaneous vs hand-put** (`exp7_k2_spontaneous`): the Mexican hat S=−αTr(D²)+βTr(D⁴) has curvature >0 at the symmetric point (anisotropy +260, mass +92) → breaking C₄ / adding mass are both **hand-put**. But the π-flux reward ∝ tₓ²t_y² (AM–GM maximal at isotropy) → **the same mechanism both spontaneously produces T²=−1 and locks C₄**. Conclusion: **T²=−1 spontaneous; the cleanup (C₄ breaking + mass) hand-put (diagnostic, not generative)** — "pure k=2" exposes the already-spontaneous Kramers structure, it does not create SU(2).
+- **The complete SU(2) algebra** (`exp7_k2_su2_algebra`): Kramers (all multiplicities even) ⟹ the spin-1/2 SU(2) algebra, an **automatic theorem** — Jᵢ=V(⊕σᵢ/2)V^†, four verifications (Hermitian/[Jᵢ,H]=0/[Jₓ,J_y]=iJ_z/Casimir J²=3/4) ~1e-15, J_z=±1/2. But it is "formal/emergent" (pseudospin, J dense and non-local), not "physical/input" (spinless, no physical spin). **The gate narrows to uniqueness (why SU(2)).**
+- **π flux + phase perturbation**: eps=0.05 shatters k2 → the double degeneracy is protected by the discrete symmetry, not generic.
+- **Pure torus (zero phase)**: never self-dual (lattice-translation degeneracies mix odd-multiplicity singlets, not SU(2)).
+- **Controls**: the quaternionic positive control k2=1.000, ⟨r⟩=0.674 (GSE); GUE k1=1.000.
 
-结论：**「k=2 自发涌现」不来自随机相位（GUE），而藏在 π 磁通的涌现时间反演 T²=−1 里**——且恰好是纯迹作用量已选出的结构；交错质量证明 T²=−1 **内禀**（不依赖 Dirac 点）。**纯 k=2 的配方已找到 = 破 C₄ + 交错质量**。诚实边界：自对偶只证「存在 T²=−1」（Kramers 特征），≠「SU(2) 已涌现」；且破 C₄/交错质量都是「可能手放」的项 → 真问题 = 二者是**自发还是手放**（对应自发晶格畸变 / 自发质量生成，都可测）。
+Conclusion: **"spontaneous k=2 emergence" does not come from random phases (GUE) but hides in the π flux's emergent time reversal T²=−1** — exactly the structure the pure-trace action has already selected; the staggered mass proves T²=−1 is **intrinsic** (independent of the Dirac points). **The pure-k=2 recipe is found = C₄ breaking + staggered mass**. Honest boundary: self-duality only proves "T²=−1 exists" (the Kramers feature), ≠ "SU(2) has emerged"; and C₄ breaking / staggered mass are both "possibly hand-put" terms → the real question is whether they are **spontaneous or hand-put** (corresponding to spontaneous lattice distortion / spontaneous mass generation, both measurable).
 
-### 量子化与尺度（`exp_scale_chebyshev`、`exp_partition_unitroot`、`exp_phase_interference`）
+### Quantization and scale (`exp_scale_chebyshev`, `exp_partition_unitroot`, `exp_phase_interference`)
 
-> 主线二（量子化 + 尺度）。严谨数值见 vault《量子化与尺度：有限N到单位根与边缘间隔（严谨数值记录）》。
+> Main line two (quantization + scale). Rigorous numerics in the vault note.
 
-- **尺度生成**（`exp_scale_chebyshev`）：Chebyshev 零点 2cos(π m/(N+1)) 的相邻间隔——边缘间隔 = 3π²/N²（系数精确 3π²，N→∞ → 0 即墙三）、中间间隔 = 2π/N。**尺度 = 有限 N 的边缘间隔**。
-- **量子化收口**（`exp_partition_unitroot` + `exp_phase_interference`，两个负结果）：① 圈气体配分函数 Z(A)=Σ d(A)^c 在单位根处**无峰值**（偏向经典极限 d=2）；② plaquette 相位积分 e^iS 可分离 → Φ 均匀。结论：「量子涨落选单位根」是**伪问题**——量子化 = 有限性 + 截断（不是选择），公设完成闭环，不需要路径积分。
+- **Scale generation** (`exp_scale_chebyshev`): the adjacent spacings of the Chebyshev zeros 2cos(π m/(N+1)) — edge spacing = 3π²/N² (coefficient exactly 3π²; N→∞ → 0, i.e. wall three), interior spacing = 2π/N. **Scale = the edge spacing of finite N.**
+- **Quantization closure** (`exp_partition_unitroot` + `exp_phase_interference`, two negative results): ① the loop-gas partition function Z(A)=Σ d(A)^c has **no peak** at roots of unity (prefers the classical limit d=2); ② the plaquette-phase integral e^{iS} is separable → Φ uniform. Conclusion: "quantum fluctuations select roots of unity" is a **pseudo-question** — quantization = finiteness + truncation (not a selection); the postulate completes the loop without path integrals.
 
-**维度对比（`exp_space_dim_compare`）**：无 json。文档记录：2D/3D/4D 暖启动均 hit=1.0；冷启动 excess 偏向低维 → **复现几何不选三维**。
+**Dimension comparison (`exp_space_dim_compare`)**: no json. Documented: 2D/3D/4D warm starts all hit=1.0; cold-start excess prefers low dimension → **reproduced geometry does not select three dimensions**.
 
-### Exp6a — Hopf（`exp6a_last_run.json`）
+### Exp6a — Hopf (`exp6a_last_run.json`)
 
-| 场 | 归档 Q_H | 期望 | 过关？ |
+| Field | archived Q_H | expected | pass? |
 |----|--------:|------|:------:|
-| 平凡 Q=0 | **0.0** | 0 | yes |
+| trivial Q=0 | **0.0** | 0 | yes |
 | Hopf Q=1 | **0.9998305787** | 1 | yes |
 | Q=2 | **3.6043066465** | 4 | **no** |
 
-summary.pass=**false**（卡在 Q=2；divB 质量差）。  
-说明：更大盒子（如 N=128,L=10）曾口头报过 Q1≈0.99996、Q2≈4，**当前仓库未归档该次 json**；对外引用请以本表或自行重跑并提交新 json。
+summary.pass=**false** (stuck at Q=2; divB mass gap).  
+Note: larger boxes (e.g. N=128, L=10) were once verbally reported as Q1≈0.99996, Q2≈4, **but the current repository does not archive that json**; for external citation use this table, or re-run and submit a new json.
 
 ```bash
 python -m experiments.exp6a_hopf_charge
 ```
 
-Hopf 积分（文档公式，独立块）：
+Hopf integral (documented formula, standalone block):
 
 $$
 Q_{H}=\frac{1}{16\pi^{2}}\int A\cdot B\,d^{3}x
 $$
 
-### 谱流（`exp_spectral_flow_last_run.json`）
+### Spectral flow (`exp_spectral_flow_last_run.json`)
 
-| 项 | 值 |
+| Item | Value |
 |----|-----|
-| flow | **0**（expected_flow=1） |
+| flow | **0** (expected_flow=1) |
 | crossings | 4 |
 | n_levels | 400 |
 | e0_at_lam0 | ≈7.09e-16 |
 
-未达「净谱流=绕数」整数判据；畴壁零模能量接近 0。留 Exp6b。
+Did not reach the integer criterion "net spectral flow = winding number"; the domain-wall zero-mode energy is close to 0. Left for Exp6b.
 
-### η framing（`exp_eta_framing`）— **无 json**
+### η framing (`exp_eta_framing`) — **no json**
 
-文档记录（需重跑存档）：1D 演示 flow=1 与 η→±1/2，合成 3/2。复现后请写出 `exp_eta_framing_last_run.json`。
+Documentation record (needs re-run to archive): the 1D demonstration flow=1 with η→±1/2, composing 3/2. After reproduction, please write `exp_eta_framing_last_run.json`.
 
-### 谱维
+### Spectral dimension
 
-**`exp_spectral_dim_last_run.json`**（图拉普拉斯玩具）：
+**`exp_spectral_dim_last_run.json`** (graph-Laplacian toy):
 
-| 图 | measured | expected |
+| Graph | measured | expected |
 |----|--------:|--------:|
 | ring1d | 1.183 | 1 |
 | grid2d | 2.396 | 2 |
 | grid3d | 3.849 | 3 |
 
-**`exp_spectral_dim_compare`** — 无 json。文档记录（周期超立方热核拟合）：d_s≈2.009 / 3.014 / 4.018。需重跑存档。
+**`exp_spectral_dim_compare`** — no json. Documented (periodic hypercube heat-kernel fit): d_s≈2.009 / 3.014 / 4.018. Needs re-run to archive.
 
-### 弦网 sanity（`exp_string_net_condensation_last_run.json`）— 封存
+### String-net sanity (`exp_string_net_condensation_last_run.json`) — frozen
 
-TEE = log D：
+TEE = log D:
 
 | k | TEE |
 |--:|----:|
@@ -461,22 +433,22 @@ TEE = log D：
 | 4 | 2.485 |
 | 5 | 2.923 |
 
-环气体：T:8→0 时密度 0.002→0.5，condensed=true。加权真空 p₀：k=2→0.25；k=3→0.138；k=4→0.083。  
-**未**让自指 D 选出 SU(2)；已知 Levin–Wen 工具复现。
+Loop gas: as T goes 8→0 the density goes 0.002→0.5, condensed=true. Weighted vacuum p₀: k=2→0.25; k=3→0.138; k=4→0.083.  
+Did **not** make the self-referential D select SU(2); a known Levin–Wen tool reproduction.
 
-### Born（`exp_born_deviation_last_run.json`）
+### Born (`exp_born_deviation_last_run.json`)
 
-| Part | 结果 |
+| Part | Result |
 |------|------|
 | A SO(3) | max_dev ≈ **6.11e-16** |
-| B 偏好方向 | max_dev ≈ **0.497** |
-| C ε 扫描 | 偏差随 ε 近似线性（0→0 … 1→1.656） |
+| B preferred direction | max_dev ≈ **0.497** |
+| C ε scan | deviation roughly linear in ε (0→0 … 1→1.656) |
 
-criterion_passes=**true**。
+criterion_passes=**true**.
 
-### 纠缠
+### Entanglement
 
-**面积 vs 体积（`exp_entanglement_area_law_last_run.json`）** N=400：
+**Area vs volume (`exp_entanglement_area_law_last_run.json`)** N=400:
 
 | L | S_local | S_random |
 |--:|--------:|---------:|
@@ -484,58 +456,49 @@ criterion_passes=**true**。
 | 40 | 1.0864 | 25.773 |
 | 200 | 1.2848 | 77.580 |
 
-斜率：local_vs_logL≈**0.1486**；random_vs_L≈**0.3797**。
+Slopes: local_vs_logL≈**0.1486**; random_vs_L≈**0.3797**.
 
-**维数（`exp_entanglement_area_law_dim_last_run.json`）**：2D slope≈**1.245**；3D slope≈**2.254**。
+**Dimension (`exp_entanglement_area_law_dim_last_run.json`)**: 2D slope≈**1.245**; 3D slope≈**2.254**.
 
-**局域性（`exp_area_law_locality_last_run.json`）**：链 → 面积（对数）；随机图 p=0.3 → 体积。
+**Locality (`exp_area_law_locality_last_run.json`)**: chain → area (logarithmic); random graph p=0.3 → volume.
 
-### 裸重连（`exp_bare_reconnection_last_run.json`）
+### Bare reconnection (`exp_bare_reconnection_last_run.json`)
 
-N=30，steps=1e5。闭弦计数/长度来回跳，无「少数大弦主导」趋势。负结果。
+N=30, steps=1e5. Closed-string counts/lengths jump back and forth, no "few large strings dominate" trend. Negative result.
 
-### 相位 → Wilson → Jones → 量子化
+### Phase → Wilson → Jones → quantization
 
-| 实验 | 归档要点 |
+| Experiment | Archived highlights |
 |------|----------|
-| `exp_phase_connection` | 3×3，S_top 0.74→**−4**；flux_flat=true |
-| `exp_wilson_invariant` | Q_wilson=Q_direct；max_deviation=**0**；invariant=true |
-| `exp_su2_wilson` | 迹随重连变；**skein_identity_holds=true** |
-| `exp_group_commutator` | SU(2) L_mean≈**0.748**（100% 非零）；U(1) max_L=0 |
-| `exp_yang_baxter` | qybe_holds & braid_holds；err~1e-16（k=1..5） |
-| `exp_jones` | 平凡 ≠ Hopf；k=1 Jones triv≈(−1.732,0)，Hopf≈(0,1) |
-| `exp_pairing_to_braid` | skein 一致；e²−de=0 |
-| `exp_braid_word_to_jones` | **checks_passed=true**，n_checks=**21**（含 R-II 等） |
-| `exp_quantization_condition` | classical_A_is_free=true；−d(k=1..5)≈1.732…1.950 |
-| `exp_jones_wenzl` | hecke 不逼单位根；JW 截断零点随 k 移位 |
-| `exp_relation_to_topology` | 谱投影幂等；truncation=Chebyshev 零 |
-| `exp_finite_quantization` | chebyshev_identity_holds=true；k=N−1 |
-| `exp_loop_model` | 图基 C₄=14；TL 三关系 k=1..10 全 True；tr(e₁)=1/δ；JW 截断 D_{k+1}=0 |
-| `exp_loop_lattice` | 6-vertex loop weight n=(a²+b²-c²)/(ab)=-2cosγ=-(q+q⁻¹)；q-singlet recoupling 仍 1/4 |
+| `exp_phase_connection` | 3×3, S_top 0.74→**−4**; flux_flat=true |
+| `exp_wilson_invariant` | Q_wilson=Q_direct; max_deviation=**0**; invariant=true |
+| `exp_su2_wilson` | the trace changes under reconnection; **skein_identity_holds=true** |
+| `exp_group_commutator` | SU(2) L_mean≈**0.748** (100% nonzero); U(1) max_L=0 |
+| `exp_yang_baxter` | qybe_holds & braid_holds; err~1e-16 (k=1..5) |
+| `exp_jones` | trivial ≠ Hopf; k=1 Jones triv≈(−1.732,0), Hopf≈(0,1) |
+| `exp_pairing_to_braid` | skein consistent; e²−de=0 |
+| `exp_braid_word_to_jones` | **checks_passed=true**, n_checks=**21** (including R-II etc.) |
+| `exp_quantization_condition` | classical_A_is_free=true; −d(k=1..5)≈1.732…1.950 |
+| `exp_jones_wenzl` | the Hecke algebra does not force roots of unity; the JW-truncation zeros shift with k |
+| `exp_relation_to_topology` | spectral projections idempotent; truncation = Chebyshev zeros |
+| `exp_finite_quantization` | chebyshev_identity_holds=true; k=N−1 |
+| `exp_loop_model` | diagram basis C₄=14; the three TL relations hold for k=1..10; tr(e₁)=1/δ; JW truncation D_{k+1}=0 |
+| `exp_loop_lattice` | 6-vertex loop weight n=(a²+b²-c²)/(ab)=−2cosγ=−(q+q⁻¹); q-singlet recoupling still 1/4 |
 
 ---
 
-## Physics notes
+## Physics notes (summary)
 
-**号差**：厄米 D ⇒ D² 本征值 ≥0；虚相位不改 |λ|²。号差需要有向/非厄米反对称或 Dirac γ（Exp3）。2×2：仅 w=−z（非厄米）使 zw 为负。
-
-**时间 = 号差 + 旋转 + Wick + H（2026-09-09）**：有向区分 J=[[0,1],[-1,0]]=γ⁰=J₀（号差 + SU(2) 旋转，唯一性），生成 SO(2) 旋转 exp(tJ)；exp(2πJ)=I。Wick 转动 = γ⁰→iγ⁰（反对称↔虚耦合，号差 −↔+）；号差 −+++ 编码在 Dirac 结构 D²=-D_t²+D_x²，纯迹作用量 S[D] 自动给号差。**H ≠ γ⁰（纠正）**：H=γ⁰(γ·p+m)，三块落地——γ^μ 已推 / p=-i∇（Dirac 点线性色散 v=2 + 连续极限 p=-(i/2)(T-T⁻¹) 本征值 sin k→k）/ m=交错质量能隙=m，= 标准有质量 Dirac（石墨烯同款）。**π-flux 自发**：Tr(D⁴)=8r⁴(3+cosΦ) 在 Φ=π 极小。⚠️ 剩四道：① S[D] 自发选 π-flux toroidal 结构（M2）——**部分已证**（固定 4-regular+等模时 Tr(D⁴) 全局最小 = π-flux toroidal，Tr(D⁴)≥ Nd²=256 严格、无需穷举；仍开的是「S[D] 是否自发选到 4-regular+等模」这步 = 维度手选）；② Connes 一阶条件对 A=ℂ^N 不满足（**已定位**：对角交换 A ⟹ 平凡、M_N ⟹ D=0、标准一阶条件无解 → 需替换一阶条件本身，见 vault《代数A：模长相等的形式化与一阶条件的真坎》）；③ 「奖励 T²=−1」失败（dimer 也自对偶 [8,8]）；④ m→物理质量=尺度读出（数字巧合）。**诚实结论：磁通自发、维度手选。**
-
-**Tr(D⁴)**：精确分解 Tr(D⁴)=2Σ d_h² − Σ r⁴ + Σ_{四不同指标} D_ij D_jk D_kl D_li。等模环上 =6n，相位盲（Exp2，因无 4 环）；有 4 环的图相位敏感，π 磁通让正方形 Tr(D⁴)=8r⁴(3+cosΦ) 从 32r⁴ 降到 16r⁴（奖励二维 plaquette）。**全局下界（2026-09-10）**：等模 d-正则图 Tr(D²)=Nd、Tr(D⁴)=Σ λ⁴ ≥ (Nd)²/N = Nd²（Cauchy–Schwarz）；4×4 torus 全 frustrate（24 环全 π）本征值全 ±2、D²=4I，取等 → 全局最优。
-
-**拓扑阶梯**：1D 绕数 / 2D 陈数 → 零模（指标）；3D Hopf = odd CS，不是指标（Exp6a）。
-
-**三维**：暖/干净近邻稳定 ≠ 冷启动自发选三维；维数压力需拓扑层。
-
-**量子化开关**：经典不固定交叉振幅 A；JW 截断 / 有限 N Chebyshev 才逼单位根。
-
-**付费桥 2·层 2（loop 模型，2026-09-12）**：q 变形 TL（δ=2cos(π/(k+2))）在图基（非交叉配对）上成立，自旋 1/2 张量积只给 δ=2（recoupling c=1/4 → δ²=4）。loop weight = 量子维度，JW 截断 D_{k+1}=0。环 = S¹ = Hopf 纤维（补刀 2 的「弧」）。**代码约定**：loop value 用 A=q^{1/2}（得 −2cos(π/(k+2))），`exp_jones`/`exp_pairing_to_braid` 旧用 A=q^{1/4} 是 bug（角度差 2 倍）。
-
-**格点嵌入（6-vertex，2026-09-12）**：6-vertex 权重 a=sin(γ-u), b=sin(u), c=sin(γ) 给 loop weight n=(a²+b²-c²)/(ab)=−2cosγ=−(q+q⁻¹)（=量子维度，负号约定）。q 变形**不在 singlet 向量**（q-singlet recoupling 仍 c=1/4→δ=2）、**在 6-vertex 权重参数化**里。抽象弦图 = 格点 6-vertex loop 世界线。
-
-**付费桥 2·层 3（S² 场的来源 + 桥，2026-09-12）**：q 变形连续极限给 **U(1) 不给 S²**（XXZ 链 [H,S²]≠0，SO(3) 破坏）——S² 场不在 loop 模型的直接连续极限里。S²_q = 截断量子球面（量子维度 [2j+1]_q）。**桥**：V_1 三方向 = Cartan 子代数（有向区分唯一确定）→ SO(3) 矢量 = 物理空间三维（经典）；SO_q(3)→SO(3) q→1 严格（线 1）。量子 Hopf 荷 → 经典（线 2）**开放**。
-
-**离散 → 连续（8 试探 + 2 构造 + 一元论翻转，2026-09-12）**：Type I（有限维）→ Type II（无限维有迹）被 8 个试探坐实「有限维到不了无限维」（iℏ 试金石 / 离散 crossed product / 全息 / 共振 / 自指 / 万物本静 / 自反映射）。3 个正面构造翻转方向：**自反性 = 超有限 Type II₁ 因子 R**（观察无限递归的归纳极限），**观察 = 条件期望 E**（保迹投影，从无限维 R 切到有限维 D）。最终收敛 = **「二元论 → 一元论」翻转**：本然是连续的（R 本体），观察（E）切出离散（D）。完整推导见 vault [[离散→连续：完整推导记录]]。
+- **Signature**: Hermitian D ⟹ D² eigenvalues ≥0; an imaginary phase does not change |λ|². The signature needs directed/non-Hermitian antisymmetry or Dirac γ (Exp3).
+- **Time = signature + rotation + Wick + H**: the directed-distinction J=[[0,1],[-1,0]]=γ⁰=J₀ generates SO(2) rotations exp(tJ), exp(2πJ)=I; Wick rotation = γ⁰→iγ⁰; the −+++ signature is encoded in the Dirac structure D²=−D_t²+D_x²; H=γ⁰(γ·p+m) with all three pieces derived (γ^μ derived / p=−i∇ from Dirac-point linear dispersion v=2 / m = staggered-mass gap). **π-flux spontaneous**: Tr(D⁴)=8r⁴(3+cosΦ) minimized at Φ=π. Honest conclusion: **flux spontaneous, dimension hand-picked** (the "S[D] spontaneously picks 4-regular + equal moduli" step remains open).
+- **Tr(D⁴)**: exact decomposition Tr(D⁴)=2Σd_h²−Σr⁴+Σ_{four distinct}D_ijD_jkD_klD_li; on an equal-modulus ring = 6n, phase-blind (Exp2); graphs with 4-cycles are phase-sensitive — π flux lowers the square's Tr(D⁴)=8r⁴(3+cosΦ) from 32r⁴ to 16r⁴. **Global lower bound**: for an equal-modulus d-regular graph Tr(D²)=Nd and Tr(D⁴)=Σλ⁴≥(Nd)²/N=Nd² (Cauchy–Schwarz); the fully frustrated 4×4 torus attains it (all eigenvalues ±2, D²=4I) → global optimum.
+- **Topological ladder**: 1D winding / 2D Chern → zero modes (index); 3D Hopf = odd CS, not an index (Exp6a).
+- **Three dimensions**: warm/clean nearest-neighbor is stable ≠ cold start spontaneously selects 3D; dimensional pressure needs the topological layer.
+- **Quantization switch**: classically the crossing amplitude A is free; only JW truncation / finite-N Chebyshev forces roots of unity.
+- **Paid Bridge 2 layer 2 (loop model)**: the q-deformed TL (δ=2cos(π/(k+2))) holds on the diagram basis; the spin-1/2 tensor product gives only δ=2. Code convention: loop value uses A=q^{1/2} (giving −2cos(π/(k+2))); the old `exp_jones`/`exp_pairing_to_braid` used A=q^{1/4} — a bug (angle off by 2).
+- **Lattice embedding (6-vertex)**: weights a=sin(γ−u), b=sin(u), c=sinγ give loop weight n=(a²+b²−c²)/(ab)=−2cosγ=−(q+q⁻¹) = the quantum dimension.
+- **Paid Bridge 2 layer 3 (the S² field's origin and bridge)**: the q-deformed continuum limit gives **U(1), not S²**; S²_q = the truncated quantum sphere; the bridge: the V_1 three directions = the Cartan subalgebra (uniquely determined by directed distinction) → SO(3) vectors = physical 3D (classical); SO_q(3)→SO(3) is rigorous as q→1 (line 1). The quantum Hopf charge → classical (line 2) is **open**.
+- **Discrete → continuous (8 probes + 2 constructions + the monist flip)**: Type I (finite-dim) → Type II (infinite-dim with trace) — the 8 probes establish "finite dimension cannot reach infinite dimension"; the 3 positive constructions flip the direction: **reflexivity = the hyperfinite Type II₁ factor R**, **observation = the conditional expectation E**. The final convergence = the **"dualism → monism" flip**: ontology continuous (R), observation (E) cuts out the discrete (D).
 
 ---
 
@@ -624,11 +587,11 @@ python -m experiments.exp_self_referential_algebra
 python -m experiments.exp_observer_projection
 ```
 
-依赖：`numpy>=1.24`，`scipy>=1.10`。结果写入对应 `experiments/<name>_last_run.json`。
+Dependencies: `numpy>=1.24`, `scipy>=1.10`. Results are written to the corresponding `experiments/<name>_last_run.json`.
 
-> **Windows 注意**：若 `python` 命令指向 Windows Store 别名（无输出），改用 `py -m`。含中文/Unicode 输出的脚本（如 `exp7_k2_chiral`、`exp_force3d_jones_*`）在 GBK 控制台下可能报 `UnicodeEncodeError`，先在 PowerShell 设置环境变量 `PYTHONIOENCODING=utf-8` 再跑。
+> **Windows note**: if the `python` command points to a Windows Store alias (no output), use `py -m` instead. Scripts with Chinese/Unicode output (e.g. `exp7_k2_chiral`, `exp_force3d_jones_*`) may raise `UnicodeEncodeError` under a GBK console — set `PYTHONIOENCODING=utf-8` in PowerShell before running.
 
-**论文对照建议**：论文表/式 → 本 README 门控行 → 同名 json 字段。缺 json 的脚本（η、谱维对比、维度对比）复现后请提交归档文件。
+**Paper-comparison advice**: paper table/formula → the corresponding gate-board row in this README → the same-named json fields. For scripts without a json (η, spectral-dim comparison, dimension comparison), please submit the archive file after reproduction.
 
 ---
 
@@ -637,13 +600,13 @@ python -m experiments.exp_observer_projection
 ```
 self_ref_spacetime/
   src/
-    algebra.py      # 厄米 D：模长 + 相位
-    distance.py     # 1/|z| → 最短路
+    algebra.py      # Hermitian D: moduli + phases
+    distance.py     # 1/|z| → shortest paths
     action.py       # Tr(D²) + λ·geo + λ₄ Tr(D⁴)
-    metrics.py      # 诊断
+    metrics.py      # diagnostics
     optimize.py     # L-BFGS-B
-    flux.py         # 闭合环磁通
-  experiments/      # 门控脚本 + *_last_run.json
+    flux.py         # closed-loop fluxes
+  experiments/      # gate scripts + *_last_run.json
   tests/
   requirements.txt
   README.md
@@ -653,21 +616,23 @@ self_ref_spacetime/
 
 ## Scope boundary
 
-| 主张 | 立场 |
+| Claim | Stance |
 |------|------|
-| 环近邻可涌现 | ✅ 归档 3/8 |
-| 虚相位 ⇒ 洛伦兹号差 | ❌ Exp2 + 代数 |
-| Dirac/有向 ⇒ 号差 | ✅ Exp3 |
-| 拓扑荷 ⇒ 零模 | ✅ Exp4/5 |
-| Hopf Q=1 可读 | ✅ 归档 ≈0.99983 |
-| Hopf Q=2→4（本归档） | ❌ 当前 json 未过 |
-| D 自发选三维 | ❌ 复现几何负结果 |
-| 经典作用量/热/裸重连产拓扑 | ❌ |
-| 纯迹 Tr(D⁴) 压出近邻环 | ❌ 负结果（度约束下偏好 dimer；见纯迹作用量选维） |
-| 纯迹冷启动自发选二维+π磁通 | ✅ 钉死：暖启动 5/5 稳定、basinhopping 全局最优 S=−71.1 |
-| π 磁通正方格点陈数拓扑 | ❌ 负结果：陈数恒 0（dₓ=2cos²kₓ≥0），须换 honeycomb/自旋 |
-| 自指产生曲率/π磁通（割裂） | ✅ 数值：纯迹墨西哥帽（无曲率项）π 磁通 0.5，非设计曲率项 |
-| 面积律（toroidal 是空间） | ✅ 数值：面积律 S~l^1.15（vs 随机图体积律） |
-| 纯迹自发选三维 | ❌ 负结果：Tr(D⁶)/Tr(D⁸)/SU(2) 版都不选维，要 Hopf 拓扑/第三层 |
-| 自指 D → SU(2)_k 弦网 | ⛔ 封存 |
-| 证明 3+1 | out of scope |
+| Ring neighbors can emerge | ✅ archived 3/8 |
+| Imaginary phase ⟹ Lorentz signature | ❌ Exp2 + algebra |
+| Dirac/directed ⟹ signature | ✅ Exp3 |
+| Topological charge ⟹ zero modes | ✅ Exp4/5 |
+| Hopf Q=1 readable | ✅ archived ≈0.99983 |
+| Hopf Q=2→4 (this archive) | ❌ current json not passed |
+| D spontaneously selects three dimensions | ❌ reproduced-geometry negative result |
+| Classical action / heat / bare reconnection produce topology | ❌ |
+| Pure-trace Tr(D⁴) presses out the nearest-neighbor ring | ❌ negative result (prefers dimers under degree constraints; see pure-trace dimension selection) |
+| Pure-trace cold start spontaneously selects 2D + π flux | ✅ pinned: warm start 5/5 stable, basinhopping global optimum S=−71.1 |
+| π-flux square-lattice Chern topology | ❌ negative result: Chern identically 0 (dₓ=2cos²kₓ≥0); needs honeycomb/spin |
+| Self-reference produces curvature/π flux (fracture) | ✅ numeric: the pure-trace Mexican hat (no curvature term) π flux 0.5, not a designed curvature term |
+| Area law (the torus is space) | ✅ numeric: area law S~l^1.15 (vs the random-graph volume law) |
+| Pure trace spontaneously selects three dimensions | ❌ negative result: Tr(D⁶)/Tr(D⁸)/SU(2) versions all fail to select dimension; Hopf topology / the third layer needed |
+| Self-referential D → SU(2)_k string nets | ⛔ frozen |
+| Proving 3+1 | out of scope |
+
+**Related** (published papers of this line): *Where Topological Charge Comes From* — DOI [10.5281/zenodo.22361608](https://doi.org/10.5281/zenodo.22361608); *The Structure-Selection Gate and Two-Dimensional Emergence* — DOI [10.5281/zenodo.22718558](https://doi.org/10.5281/zenodo.22718558); *Emergence of Internal SU(2)* — DOI [10.5281/zenodo.22718774](https://doi.org/10.5281/zenodo.22718774); *Time as Directed Distinction* — DOI [10.5281/zenodo.22724888](https://doi.org/10.5281/zenodo.22724888); *Closing Bridge 2* — DOI [10.5281/zenodo.22731945](https://doi.org/10.5281/zenodo.22731945); *Discrete to Continuous: the Monist Turn* — DOI [10.5281/zenodo.22732011](https://doi.org/10.5281/zenodo.22732011); *The Origin of Quantumness* — DOI [10.5281/zenodo.22732075](https://doi.org/10.5281/zenodo.22732075); *Quantization as Finite Truncation* — DOI [10.5281/zenodo.22959110](https://doi.org/10.5281/zenodo.22959110). Archived copy of this repository: [10.5281/zenodo.25833357](https://doi.org/10.5281/zenodo.25833357).
