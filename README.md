@@ -1,4 +1,4 @@
-# Self-Referential Spacetime — Numerical Closure Tests
+﻿# Self-Referential Spacetime — Numerical Closure Tests
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](#)
 [![numpy](https://img.shields.io/badge/numpy-%3E%3D1.24-green.svg)](requirements.txt)
@@ -9,8 +9,8 @@ A collection of falsifiable numerical experiments for the **self-referential spa
 > **Entry point**: the full map of the theory — all 93 Zenodo records and the six code repositories — is the [Quantum Tide Theory 3.0 Preprint Navigation Guide](https://doi.org/10.5281/zenodo.25871357) (DOI 10.5281/zenodo.25871357).
 
 > **Status**: research prototype / **frozen** (until ~2026-11). The numerics are reproducible computational evidence, **not** completed physics proofs; no claim of proving 3+1.  
-> **Contact**: Chao Wang (王超) · 1186306891@qq.com  
-> **Theory**: the vault notes 《断裂与自指：量子性的自指来源》 and the Quantum Tide Theory action guides.  
+> **Contact**: Chao Wang  · 1186306891@qq.com  
+> **Theory**: the Quantum Tide Theory 3.0 — see the Preprint Navigation Guide linked above.  
 > **Formula convention (GitHub-safe)**: prose and tables use Unicode/ASCII; key formulas use standalone `$$` blocks only. **Inline `$...$` is banned** (GitHub/some previews garble entire lines).
 
 **Data convention**: below, "archived data" is always taken from the in-repo `experiments/*_last_run.json` (re-running overwrites). Entries without json are marked "documentation record / needs re-run".
@@ -57,7 +57,7 @@ Exp2 fails (Tr(D⁴) is phase-blind); Exp3 passes (the signature needs Dirac / d
 |------|------|
 | Overall verdicts + archived numbers | [Gate board](#gate-board) |
 | Per-experiment detailed tables | [Experimental data](#experimental-data) |
-| Paper formulas / long derivations | vault notes or the paper PDFs (this README is not a lecture) |
+| Paper formulas / long derivations | the companion derivation notes or the paper PDFs (this README is not a lecture) |
 
 ---
 
@@ -173,7 +173,7 @@ Verdicts follow the script logic; **numbers follow `*_last_run.json`**.
 - **Pinned (archived)**: the π-flux even sizes (N=16/36/64) are self-dual (the T²=−1 Kramers structure, J-verification error ~0) — the "k=2 binary" hides in the π flux's emergent time reversal, not in random phases (Exp7)
 - **Pinned (2026-09-11)**: the 3D π-flux SU(2) lives in **momentum space** (magnetic translations Tₓ,T_y,T_z generate Cl(3); the irreducible decomposition = 32 Pauli blocks organized entirely by momentum labels, position spread var(x) = uniform); and the global SU(2) generators = the magnetic translations Tᵢ **themselves** (an identity; fixed-point-free = a non-local spin) — Paid Bridge 2 = momentum SU(2) → spin SU(2) = the spin connection ω_μ
 - **Pinned (2026-09-12)**: Paid Bridge 2 layer 2 — the q-deformed TL holds on the **diagram basis (loop model / non-crossing pairings)** (loop weight = quantum dimension 2cos(π/(k+2)), tr(e₁)=1/δ, JW truncation D_{k+1}=0, the loop = S¹ = the Hopf fiber); the spin-1/2 tensor product gives only δ=2 (recoupling forces δ²=4), so the diagram basis is the correct representation of q-deformed SU(2). Next = lattice embedding (honeycomb/6-vertex → the real-space S² field)
-- **Pinned (2026-09-12)**: the "discrete → continuous" convergence — 8 probes establish "finite dimension cannot give infinite dimension" (the iℏ touchstone / crossed product / holography / resonance / self-reference / all-things-rest / the self-reflective map), and 2 positive constructions flip the direction (reflexivity = the hyperfinite Type II₁ factor R; observation = the conditional expectation E). The final result = the "dualism → monism" flip: ontology is continuous (R), observation (E) cuts out the discrete (D). Full derivation in the vault 《离散→连续：完整推导记录》
+- **Pinned (2026-09-12)**: the "discrete → continuous" convergence — 8 probes establish "finite dimension cannot give infinite dimension" (the iℏ touchstone / crossed product / holography / resonance / self-reference / all-things-rest / the self-reflective map), and 2 positive constructions flip the direction (reflexivity = the hyperfinite Type II₁ factor R; observation = the conditional expectation E). The final result = the "dualism → monism" flip: ontology is continuous (R), observation (E) cuts out the discrete (D). Full derivation in the companion paper *Discrete to Continuous: the Monist Turn and the Mathematics of Self-Reference* (DOI [10.5281/zenodo.22732011](https://doi.org/10.5281/zenodo.22732011))
 - **Archived, not passed**: Exp6a's Q=2; spectral flow net flow≠1 — when reproducing, do not trust the old README claim "all passed"; the json files are authoritative
 
 ---
@@ -316,7 +316,7 @@ Action S=−α Tr(D²)+β Tr(D⁴)+γΣᵢ[(D²)ᵢᵢ−c]² (cold start, no pr
 - Original parameters (N=6, α=2, β=0.5, γ=10, c=1): 4 seeds all stop at S≈−9.14, d_h≈1.048, structures jumping around, **not the nearest-neighbor ring**;
 - Analytic comparison (dimer / ring / complete): N=6,c=1 → −9.0 / −7.5 / +0.6; N=6,c=2 → −12.0 / −6.0 / +26.4; **the dimer is always optimal**.
 
-Conclusion: the pure-trace action fixes the pure-Tr(D²) collapse (d_h locked to c), but cannot select the ring — the real "dimension-selecting" lever is the curvature (4-cycle holonomy), not the Tr(D⁴) modulus penalty. See the vault note.
+Conclusion: the pure-trace action fixes the pure-Tr(D²) collapse (d_h locked to c), but cannot select the ring — the real "dimension-selecting" lever is the curvature (4-cycle holonomy), not the Tr(D⁴) modulus penalty. See the companion derivation notes.
 
 ### Pure-trace · locked 4-regular + curvature (`exp_pure_spectral_4reg_last_run.json`)
 
@@ -330,7 +330,7 @@ Conclusion: **"spontaneous 2D + π-flux selection from pure algebraic D" is achi
 
 ### The π-flux branch (`exp_pi_flux_*.py`)
 
-Topological-property probes of the π-flux torus (rigorous numerics in the vault note §9).
+Topological-property probes of the π-flux torus (rigorous numerics in the companion derivation notes §9).
 
 - **Zero-mode count** (`exp_pi_flux_dirac`): π flux N=4→4, 6→0, 8→4, 10→0, 12→4 (4/0 alternating); without flux 2N−2 linear in N → **4 isolated Dirac points** (vs a Fermi surface without flux).
 - **Gap** (`exp_pi_flux_mass`, N=8): staggered mass m → **gap = m exactly** (0.2→0.2, 0.5→0.5, 1.0→1.0, 2.0→2.0).
@@ -340,7 +340,7 @@ Conclusion: **the π-flux square lattice has Chern number identically 0 (topolog
 
 ### Self-reference generates curvature + forcing 3D (`exp_pure_spectral_selfref*`, `exp_toroidal_area_law`, `exp_linking_2d_3d`)
 
-> Second half of 2026-09-08. Rigorous numerics in the vault note §10–15.
+> Second half of 2026-09-08. Rigorous numerics in the companion derivation notes §10–15.
 
 - **Area law** (`exp_toroidal_area_law`): the toroidal + π-flux Fermi-sea entanglement entropy obeys the **area law** (S~l^1.15), random graphs the volume law → the grown torus is "real space".
 - **Linking 2D/3D** (`exp_linking_2d_3d`): the Gauss linking number 2D=0, 3D (Hopf)=±1 → **linking (helix = double chain) lives only in 3D**.
@@ -368,7 +368,7 @@ Conclusion: **"spontaneous k=2 emergence" does not come from random phases (GUE)
 
 ### Quantization and scale (`exp_scale_chebyshev`, `exp_partition_unitroot`, `exp_phase_interference`)
 
-> Main line two (quantization + scale). Rigorous numerics in the vault note.
+> Main line two (quantization + scale). Rigorous numerics in the companion derivation notes.
 
 - **Scale generation** (`exp_scale_chebyshev`): the adjacent spacings of the Chebyshev zeros 2cos(π m/(N+1)) — edge spacing = 3π²/N² (coefficient exactly 3π²; N→∞ → 0, i.e. wall three), interior spacing = 2π/N. **Scale = the edge spacing of finite N.**
 - **Quantization closure** (`exp_partition_unitroot` + `exp_phase_interference`, two negative results): ① the loop-gas partition function Z(A)=Σ d(A)^c has **no peak** at roots of unity (prefers the classical limit d=2); ② the plaquette-phase integral e^{iS} is separable → Φ uniform. Conclusion: "quantum fluctuations select roots of unity" is a **pseudo-question** — quantization = finiteness + truncation (not a selection); the postulate completes the loop without path integrals.
